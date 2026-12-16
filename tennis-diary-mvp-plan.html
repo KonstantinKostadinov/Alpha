@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Тенис дневник MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: технически план, който се чете и показва на партньора
+   IDEA тенис корт: треньорът от едната страна на мрежата, играчът от другата, а планове, съвети и записи прелитат през мрежата като топка
+   PICTURE седмичният цикъл, нарисуван върху синия корт, с жълти стрелки през мрежата
+   COLOUR бял фон, мастило #111a27, синьо на хард корт за треньора, глина за играча, жълто на топката за акцент
+   TYPE Manrope 800 за заглавия + Inter за текст (и двата с кирилица)
+   LAYOUT лаптоп: заглавие и числа отгоре, кортът на цялата ширина под тях; телефон: заглавие, числа, корт в три тесни колони */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1522);--ink:light-dark(#111a27,#e6ecf5);--mut:light-dark(#566275,#9aa7bb);--rule:light-dark(#dbe2ea,#26334b);--panel:light-dark(#f2f5f9,#141f31);--coach:light-dark(#1c5aa3,#73a9ef);--player:light-dark(#b0441c,#f08a5d);--court:#164682;--court2:#1d5ca3;--ball:#d6ef3f;--ballink:#1d2608}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,.lh,.num,.fig1 b{font-feature-settings:"locl" 0}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:70ch}
+.rule{border-top:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+figure{margin:18px 0 0}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px;max-width:80ch}
+.hero{background:var(--court);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.top{display:grid;gap:24px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero .lead{color:#d6e3f5;margin-top:14px}
+.src{font-size:13px;color:#b7cbe6;margin-top:10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}
+.toc a{color:#fff;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;align-content:start}
+.fig1{border-top:3px solid var(--ball);padding-top:8px}
+.fig1 b{display:block;font:800 clamp(30px,4vw,42px)/1 Manrope,Inter,sans-serif}
+.fig1 span{font-size:14px;color:#d6e3f5}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}}
+.court{position:relative;margin-top:28px;background:var(--court2);border:3px solid #fff;border-radius:3px;padding:14px}
+.court::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(255,255,255,.8)}
+.lanes{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,190px) minmax(0,1fr);gap:12px 10px;align-items:center}
+.lh{font:800 18px/1.2 Manrope,Inter,sans-serif;color:#fff}
+.lh small{display:block;font:400 13px Inter,sans-serif;color:#cfe0f5}
+.lh.n{text-align:center;font-size:14px;font-weight:600;background:var(--court2);position:relative;padding:2px 0}
+.lh.p{text-align:right}
+.card{background:#fff;color:#111a27;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.35;border-left:5px solid var(--cc);display:flex;gap:10px;align-items:flex-start;hyphens:auto;overflow-wrap:anywhere}
+.card.c{--cc:#1c5aa3}
+.card.p{--cc:#b0441c}
+.card.dash{background:rgba(255,255,255,.9);border-left-style:dashed}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cc);color:#fff;font:800 14px/26px Manrope,Inter,sans-serif;text-align:center}
+.m{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px}
+.m::before{content:"";position:absolute;left:2px;right:2px;top:50%;border-top:3px solid var(--ball)}
+.m::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid transparent}
+.m.r::after{right:-10px;border-left:10px solid var(--ball)}
+.m.l::after{left:-10px;border-right:10px solid var(--ball)}
+.m span{position:relative;background:var(--court2);color:#fff;font-size:13px;line-height:1.25;padding:3px 6px;text-align:center}
+.full{grid-column:1/-1;text-align:center;position:relative}
+.chip{display:inline-block;background:var(--ball);color:var(--ballink);font-weight:700;border-radius:999px;padding:5px 14px;font-size:14px}
+.back{display:inline-block;background:var(--court2);color:#fff;font-size:14px;padding:2px 10px}
+@media(max-width:600px){.lanes{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:10px 6px}.card{font-size:13px;padding:8px;gap:6px;flex-direction:column}.m span{font-size:12px;padding:2px 3px}.lh{font-size:15px}}
+.d{width:100%;height:auto;color:var(--ink);display:block}
+.d text{fill:var(--ink);font-size:13px;font-family:Inter,system-ui,sans-serif}
+.d .s{fill:var(--mut);font-size:12px}
+.d .b{font-weight:700}
+.d .mo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.d .e{fill:none;stroke:var(--mut);stroke-width:1.6}
+.d .el{fill:var(--mut);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.d .nd{fill:var(--panel);stroke:var(--rule);stroke-width:1.2}
+.d .nc{fill:var(--panel);stroke:var(--coach);stroke-width:2}
+.d .np{fill:var(--panel);stroke:var(--player);stroke-width:2}
+.d .na{fill:var(--ball);stroke:none}
+.d .ta{fill:var(--ballink)}
+.d .zone{fill:none;stroke:var(--rule);stroke-width:1.5;stroke-dasharray:6 5}
+.d .hd{fill:color-mix(in srgb,var(--coach) 16%,var(--bg))}
+.d .emb{fill:color-mix(in srgb,var(--ball) 30%,var(--bg))}
+.sd{min-width:760px}
+.er{min-width:900px}
+.ar{min-width:820px}
+.grid3{display:grid;gap:14px;margin-top:18px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--k);padding-bottom:6px}
+.col h3 small{font:600 14px Inter,sans-serif;color:var(--mut)}
+.col.c{--k:var(--coach)}
+.col.p{--k:var(--player)}
+.col.b{--k:var(--ink)}
+.scr{padding:10px 0;border-bottom:1px solid var(--rule)}
+.scr b{display:block;font-size:15px}
+.scr span{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center}
+.t{display:inline-block;border-radius:5px;padding:1px 8px;font-size:13px;font-weight:600;white-space:nowrap}
+.t.w{background:var(--coach);color:var(--bg)}
+.t.v{background:color-mix(in srgb,var(--coach) 16%,var(--bg));color:var(--coach)}
+.t.o{background:var(--ball);color:var(--ballink)}
+.t.no{color:var(--mut);font-weight:400}
+.two{display:grid;gap:16px;margin-top:18px}
+@media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box{background:var(--panel);border-radius:10px;padding:16px 18px;border-top:4px solid var(--k,var(--rule))}
+.box ul{margin:6px 0 0;padding-left:20px}
+.box li{margin-bottom:5px}
+.box h4{margin:12px 0 0;font-size:14px;color:var(--mut);font-weight:600}
+.gantt{margin-top:18px;display:grid;gap:8px}
+.gr{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:12px;align-items:center}
+.gr .nm{font-size:14px;font-weight:600;line-height:1.25}
+.gr .nm small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.trk{position:relative;height:30px;background:var(--panel);border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--coach);color:var(--bg);font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar.x{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--coach) 35%,var(--bg)) 0 6px,var(--panel) 6px 12px);color:var(--ink);outline:1px solid var(--coach)}
+.bar.y{background:none;border:2px dotted var(--player);color:var(--player)}
+.beta{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+.ax{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:12px;font-size:12px;color:var(--mut)}
+.ax div:last-child{position:relative;height:18px}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.api code{white-space:nowrap}
+.mth{font-weight:700;color:var(--coach)}
+.ends{display:flex;flex-wrap:wrap;gap:4px 12px}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600;flex:none}.gr,.ax{grid-template-columns:96px minmax(0,1fr)}.t{padding:1px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>План за MVP на тенис дневник</h1>
+        <p class="lead">Общ дневник за тренировки. Треньорът планира и дава съвети, играчът записва как е минало, а всички треньори на играча виждат целия му прогрес. Продуктовите решения са окончателни, кодът още не е започнат.</p>
+        <nav class="toc" aria-label="Съдържание">
+          <a href="#connect">Свързване</a><a href="#screens">Екрани</a><a href="#db">База данни</a><a href="#access">Достъп</a><a href="#arch">Архитектура</a><a href="#phases">Фази</a><a href="#roles">Роли и обхват</a><a href="#api">API</a><a href="#decisions">Решения</a><a href="#delete">Изтриване на акаунт</a><a href="#money">След MVP: монетизация</a><a href="#question">Отворен въпрос</a>
+        </nav>
+        <p class="src">Източник: tennis-diary-mvp-plan.md, актуализиран на 5 декември 2026</p>
+      </div>
+      <div class="figs">
+        <div class="fig1"><b>2</b><span>роли</span></div>
+        <div class="fig1"><b>13</b><span>екрана</span></div>
+        <div class="fig1"><b>5</b><span>колекции в MongoDB</span></div>
+        <div class="fig1"><b>29</b><span>API ендпойнта</span></div>
+        <div class="fig1"><b>~10</b><span>седмици до бета</span></div>
+        <div class="fig1"><b>2</b><span>езика: EN и BG</span></div>
+      </div>
+    </div>
+
+    <div class="court" aria-label="Седмичният цикъл между треньор и играч">
+      <div class="lanes">
+        <div class="lh">Треньор<small>може да са няколко</small></div>
+        <div class="lh n">през API</div>
+        <div class="lh p">Играч<small>един дневник</small></div>
+
+        <div class="card c"><span class="num">1</span><span>Създава тренировка в календара и пише плана</span></div>
+        <div class="m r"><span>push: нова тренировка и план</span></div>
+        <div class="card p"><span class="num">2</span><span>Получава известие и чете плана на екрана Начало</span></div>
+
+        <div class="full"><span class="chip">Тренировка на корта</span></div>
+
+        <div class="card c"><span class="num">3</span><span>Пише бележки и съвети за следващия път</span></div>
+        <div class="m r"><span>push: нов съвет</span></div>
+        <div class="card p"><span class="num">4</span><span>Записва как е минало и отмята съветите през седмицата</span></div>
+
+        <div class="card c"><span class="num">5</span><span>Всеки треньор преглежда записите, самостоятелните тренировки и съветите от всички треньори</span></div>
+        <div class="m l"><span>хронология на играча</span></div>
+        <div class="card p dash"><span>Самостоятелна тренировка: играчът избира дали е споделена или лична</span></div>
+
+        <div class="full"><span class="back">↻ обратно към стъпка 1 за следващата тренировка</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="connect">
+  <div class="wrap">
+    <h2>Треньор и играч се свързват по два начина</h2>
+    <p class="lead">Играчът изпраща заявка от профила на треньора, или треньорът дава код за покана. Двата пътя стигат до статус <code>active</code> в колекцията <code>coach_players</code>.</p>
+    <figure>
+      <div class="scroll">
+        <svg class="d sd" viewBox="0 0 980 320" role="img" aria-label="Статуси на връзката треньор–играч: заявка или покана водят до active, заявката може да бъде отказана, а активната връзка може да бъде прекратена.">
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+          <rect class="np" x="20" y="36" width="240" height="64" rx="10"/>
+          <text class="b" x="34" y="62">Играчът намира треньор</text>
+          <text class="s" x="34" y="83">търсене → профил → заявка</text>
+          <rect class="nc" x="20" y="236" width="240" height="64" rx="10"/>
+          <text class="b" x="34" y="262">Треньорът кани играч</text>
+          <text class="s" x="34" y="283">6-символен код или линк</text>
+
+          <rect class="nd" x="340" y="36" width="150" height="64" rx="32"/>
+          <text class="b mo" x="415" y="63" text-anchor="middle">requested</text>
+          <text class="s" x="415" y="83" text-anchor="middle">чака треньора</text>
+          <rect class="nd" x="340" y="236" width="150" height="64" rx="32"/>
+          <text class="b mo" x="415" y="263" text-anchor="middle">invited</text>
+          <text class="s" x="415" y="283" text-anchor="middle">чака кода</text>
+          <rect class="nd" x="620" y="20" width="150" height="44" rx="22"/>
+          <text class="b mo" x="695" y="47" text-anchor="middle">declined</text>
+          <rect class="na" x="620" y="136" width="150" height="64" rx="32"/>
+          <text class="b mo ta" x="695" y="163" text-anchor="middle">active</text>
+          <text class="ta" x="695" y="184" text-anchor="middle" font-size="12">общ прогрес</text>
+          <rect class="nd" x="850" y="236" width="120" height="64" rx="32"/>
+          <text class="b mo" x="910" y="263" text-anchor="middle">removed</text>
+          <text class="s" x="910" y="283" text-anchor="middle">достъпът спира</text>
+
+          <path class="e" d="M260 68H336" marker-end="url(#a1)"/>
+          <text class="el" x="298" y="60" text-anchor="middle">заявка</text>
+          <path class="e" d="M260 268H336" marker-end="url(#a1)"/>
+          <text class="el" x="298" y="260" text-anchor="middle">код</text>
+          <path class="e" d="M490 50H616" marker-end="url(#a1)"/>
+          <text class="el" x="554" y="42" text-anchor="middle">треньорът отказва</text>
+          <path class="e" d="M490 84H555V160H616" marker-end="url(#a1)"/>
+          <text class="el" x="562" y="124">треньорът приема</text>
+          <path class="e" d="M490 268H555V178H616" marker-end="url(#a1)"/>
+          <text class="el" x="562" y="226">играчът въвежда кода</text>
+          <path class="e" d="M695 200V268H846" marker-end="url(#a1)"/>
+          <text class="el" x="704" y="290">премахва или напуска</text>
+        </svg>
+      </div>
+      <figcaption>Ендпойнти: <code>POST /join-requests</code> и <code>PATCH /join-requests/:id</code> за заявките, <code>POST /invites</code> и <code>POST /invites/accept</code> за поканите, <code>DELETE /players/:id</code> или <code>DELETE /coaches/:id</code> за прекратяване. Треньорът се показва в търсенето само ако е включил публичния си профил. Когато една връзка се прекрати, само този треньор губи достъп, а другите треньори на играча запазват своя.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band rule" id="screens">
+  <div class="wrap">
+    <h2>13 екрана: 5 за треньора, 4 за играча, 4 общи</h2>
+    <p class="lead">Страната на треньора се прави първа, защото екраните на играча имат съдържание едва когато има тренировки и планове.</p>
+    <div class="grid3">
+      <div class="col c">
+        <h3>Треньор <small>5</small></h3>
+        <div class="scr"><b>Календар</b><span>Седмичен и месечен изглед на тренировките и блоковете; докосване на слот добавя тренировка или блок; филтър по играч</span></div>
+        <div class="scr"><b>Редакция на блок</b><span>Резервация на корт, почивка или друго: начало, край, бележка</span></div>
+        <div class="scr"><b>Играчи</b><span>Заявки за приемане или отказ, свързани играчи, бутон за покана, последна тренировка и брой неизпълнени съвети</span></div>
+        <div class="scr"><b>Прогрес на играч</b><span>Хронология от всички треньори и самостоятелните тренировки, всяко с отбелязан треньор</span></div>
+        <div class="scr"><b>Редакция на тренировка</b><span>Дата, час, продължителност, място, играч и план (фокус, упражнения, цели)</span></div>
+      </div>
+      <div class="col b">
+        <h3>Общи <small>4</small></h3>
+        <div class="scr"><b>Вход / регистрация</b><span>Имейл, Apple или Google; избор на роля и език</span></div>
+        <div class="scr"><b>Профил на треньор</b><span>Треньорът редактира биография, клуб, град, специализации и показване в търсенето; играчът го разглежда и праща заявка</span></div>
+        <div class="scr"><b>Детайли за тренировка</b><span>План, бележки на треньора, запис на играча</span></div>
+        <div class="scr"><b>Съвети</b><span>Треньорът пише съвети към тренировка, играчът ги отмята</span></div>
+      </div>
+      <div class="col p">
+        <h3>Играч <small>4</small></h3>
+        <div class="scr"><b>Намиране на треньори</b><span>Търсене по име, град или клуб; снимка, клуб, град, специализации</span></div>
+        <div class="scr"><b>Присъединяване към треньор</b><span>Въвежда код за покана и потвърждава името на треньора</span></div>
+        <div class="scr"><b>Начало</b><span>Следващите тренировки от всеки треньор с плановете, неизпълнени съвети, последни бележки</span></div>
+        <div class="scr"><b>Запис на тренировка</b><span>Самостоятелна тренировка: дата, продължителност, върху какво е работил, оценка, бележки, споделена или лична</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px"><b>Предложен 14-и екран, общ за двете роли: „Настройки“.</b> Език, спортове, известия, изход и изтриване на акаунт. Планът няма такъв екран, а изтриването на акаунт и смяната на спорт трябва да имат място. Сега играчът няма къде да смени дори езика си.</p>
+  </div>
+</section>
+
+<section class="band rule" id="db">
+  <div class="wrap">
+    <h2>Базата данни: пет колекции, всички сочат към <code>users</code></h2>
+    <p class="lead">Планът и бележките са вградени в документа на тренировката, защото винаги се четат заедно. Съветите са отделна колекция, за да се вземат неизпълнените съвети на играча от всички треньори с една заявка.</p>
+    <figure>
+      <div class="scroll"><svg class="d er" id="er" viewBox="0 0 1010 560" role="img" aria-label="ER диаграма: coach_players, sessions, advice_items и calendar_blocks сочат към users; advice_items сочи и към sessions."></svg></div>
+      <figcaption>Всички стрелки са „много към едно“. <code>coach_players</code> свързва треньори и играчи „много към много“ и е уникален по <code>coach_id + player_id</code>. При самостоятелна тренировка <code>coach_id</code> е null. Времената се пазят в UTC и се показват в часовата зона на потребителя.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band rule" id="access">
+  <div class="wrap">
+    <h2>Всеки свързан треньор вижда всичко, но пише само своето</h2>
+    <p class="lead">Правилата се прилагат в един сървисен слой на API-то, с тестове за достъп между акаунти. Таблицата важи, докато връзката е <code>active</code>.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="mx stack">
+        <thead><tr><th>Данни</th><th>Играчът</th><th>Треньорът-автор</th><th>Друг свързан треньор</th><th>Несвързан треньор</th></tr></thead>
+        <tbody>
+          <tr><td data-l="">Тренировка с треньор и план</td><td data-l="Играчът"><span class="t v">Вижда</span></td><td data-l="Автор"><span class="t w">Пише</span></td><td data-l="Друг треньор"><span class="t v">Вижда</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Бележки на треньора</td><td data-l="Играчът"><span class="t v">Вижда</span></td><td data-l="Автор"><span class="t w">Пише</span></td><td data-l="Друг треньор"><span class="t v">Вижда</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Запис на играча след тренировка</td><td data-l="Играчът"><span class="t w">Пише</span></td><td data-l="Автор"><span class="t v">Вижда</span></td><td data-l="Друг треньор"><span class="t v">Вижда</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Съвети</td><td data-l="Играчът"><span class="t o">Отмята</span></td><td data-l="Автор"><span class="t w">Пише</span></td><td data-l="Друг треньор"><span class="t v">Вижда</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Споделена самостоятелна тренировка</td><td data-l="Играчът"><span class="t w">Пише</span></td><td data-l="Автор"><span class="t no">няма автор</span></td><td data-l="Друг треньор"><span class="t v">Вижда</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Лична самостоятелна тренировка</td><td data-l="Играчът"><span class="t w">Пише</span></td><td data-l="Автор"><span class="t no">няма автор</span></td><td data-l="Друг треньор"><span class="t no">Не</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+          <tr><td data-l="">Блок в календара на треньора</td><td data-l="Играчът"><span class="t no">Не</span></td><td data-l="Автор"><span class="t w">Пише</span></td><td data-l="Друг треньор"><span class="t no">Не</span></td><td data-l="Несвързан"><span class="t no">Не</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Самостоятелните тренировки нямат треньор-автор, затова споделените ги виждат всички свързани треньори.</p>
+  </div>
+</section>
+
+<section class="band rule" id="arch">
+  <div class="wrap">
+    <h2>Два нативни клиента, един Node.js API и една база</h2>
+    <p class="lead">Приложенията се опресняват, когато се отворят или когато пристигне push известие. Връзка в реално време не е нужна за MVP-то.</p>
+    <figure>
+      <div class="scroll">
+        <svg class="d ar" viewBox="0 0 1000 410" role="img" aria-label="Архитектура: iOS и Android приложенията говорят с Fastify API по HTTPS с JWT; API-то пише в MongoDB Atlas, проверява входа с Apple и Google и праща push известия през Firebase Cloud Messaging.">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+          <rect class="zone" x="6" y="30" width="200" height="226" rx="12"/>
+          <text class="s" x="20" y="22">Мобилни приложения</text>
+          <rect class="nc" x="20" y="50" width="172" height="74" rx="10"/>
+          <text class="b" x="34" y="80">iOS приложение</text>
+          <text class="s" x="34" y="102">SwiftUI, iOS 17+</text>
+          <rect class="nc" x="20" y="164" width="172" height="74" rx="10"/>
+          <text class="b" x="34" y="194">Android приложение</text>
+          <text class="s" x="34" y="216">Compose, Android 8+</text>
+
+          <rect class="zone" x="290" y="30" width="380" height="262" rx="12"/>
+          <text class="s" x="300" y="22">Docker на Render, Railway или Fly.io (staging + production)</text>
+          <text class="b" x="310" y="54">Node.js API на TypeScript</text>
+          <rect class="nd" x="310" y="66" width="340" height="46" rx="8"/>
+          <text class="b" x="324" y="85">Fastify маршрути и схеми</text>
+          <text class="s" x="324" y="103">валидация; генерират OpenAPI спецификацията</text>
+          <rect class="nd" x="310" y="120" width="340" height="46" rx="8"/>
+          <text class="b" x="324" y="139">Автентикация</text>
+          <text class="s" x="324" y="157">имейл + argon2, Apple, Google; JWT + refresh</text>
+          <rect class="nd" x="310" y="174" width="340" height="46" rx="8"/>
+          <text class="b" x="324" y="193">Слой за достъп</text>
+          <text class="s" x="324" y="211">всяка заявка по връзките треньор–играч</text>
+          <rect class="nd" x="310" y="228" width="340" height="46" rx="8"/>
+          <text class="b" x="324" y="247">Agenda фонови задачи</text>
+          <text class="s" x="324" y="265">push и напомняния</text>
+
+          <rect class="nd" x="740" y="60" width="240" height="90" rx="10"/>
+          <text class="b" x="754" y="88">MongoDB Atlas</text>
+          <text class="s" x="754" y="110">Mongoose, 5 колекции</text>
+          <text class="s" x="754" y="130">и опашката на Agenda</text>
+          <rect class="nd" x="740" y="196" width="240" height="70" rx="10"/>
+          <text class="b" x="754" y="224">Apple и Google</text>
+          <text class="s" x="754" y="246">проверка на токена за вход</text>
+          <rect class="nd" x="310" y="330" width="340" height="64" rx="10"/>
+          <text class="b" x="324" y="356">Firebase Cloud Messaging</text>
+          <text class="s" x="324" y="378">firebase-admin SDK; препраща към APNs за iOS</text>
+
+          <path class="e" d="M192 87H286" marker-end="url(#a2)"/>
+          <text class="el" x="240" y="79" text-anchor="middle">HTTPS + JWT</text>
+          <path class="e" d="M192 201H286" marker-end="url(#a2)"/>
+          <text class="el" x="240" y="193" text-anchor="middle">HTTPS + JWT</text>
+          <path class="e" d="M670 100H736" marker-end="url(#a2)"/>
+          <text class="el" x="703" y="92" text-anchor="middle">данни</text>
+          <path class="e" d="M650 143H700V231H736" marker-end="url(#a2)"/>
+          <text class="el" x="706" y="182">проверява</text>
+          <path class="e" d="M480 274V326" marker-end="url(#a2)"/>
+          <text class="el" x="488" y="306">изпраща</text>
+          <path class="e" d="M310 362H106V260" marker-end="url(#a2)"/>
+          <text class="el" x="120" y="354">push на двете платформи</text>
+        </svg>
+      </div>
+      <figcaption>От OpenAPI спецификацията се генерират типизирани клиенти за Swift и Kotlin, за да остават трите кодови бази синхронизирани. Токените се пазят в iOS Keychain и в хранилище, защитено с Android Keystore. Текстът на push известията е на езика на потребителя.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band rule" id="phases">
+  <div class="wrap">
+    <h2>Четири фази по две седмици, бета след около 10</h2>
+    <p class="lead">Във всяка фаза API ендпойнтите идват първи, а iOS и Android вървят паралелно. Треньорът партньор може да пробва всяка фаза в TestFlight и Google Play internal testing веднага щом е готова.</p>
+    <div class="gantt" id="gantt"></div>
+    <p class="note" style="margin-top:12px">Планът не казва в коя фаза попадат допълнителните 2 седмици (търсене и заявки, няколко треньора, самостоятелни записи, блокове, втори език). Тук са показани накрая само за да се види общият срок. Оценката предполага по един разработчик за iOS, Android и API.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Фаза</th><th>Работа</th><th>Условие за следващата фаза</th></tr></thead>
+        <tbody id="ptable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="roles">
+  <div class="wrap">
+    <h2>Роли и обхват</h2>
+    <p class="lead">Всеки акаунт избира една роля при регистрация. Един треньор може да има много играчи, един играч може да има много треньори.</p>
+    <div class="two">
+      <div class="box" style="--k:var(--coach)">
+        <h3>Треньор</h3>
+        <h4>Може</h4>
+        <ul><li>Да поддържа публичен профил</li><li>Да приема или отказва заявки и да кани играчи</li><li>Да управлява календара и блоковете си</li><li>Да пише планове и съвети за своите тренировки</li><li>Да чете цялата история на играча от всички треньори и самостоятелните тренировки</li></ul>
+        <h4>Не може</h4>
+        <ul><li>Да редактира тренировки, планове или съвети на друг треньор</li><li>Да редактира запис на играч</li><li>Да вижда блоковете в календара на друг треньор</li></ul>
+      </div>
+      <div class="box" style="--k:var(--player)">
+        <h3>Играч</h3>
+        <h4>Може</h4>
+        <ul><li>Да търси треньори и да праща заявки или да се присъединява с код</li><li>Да вижда предстоящите тренировки и плановете от всеки треньор</li><li>Да отмята съвети</li><li>Да записва тренировки с треньор и самостоятелни тренировки</li></ul>
+        <h4>Не може</h4>
+        <ul><li>Да създава или мести тренировки с треньор</li><li>Да редактира плановете на треньор</li></ul>
+      </div>
+      <div class="box" style="--k:var(--ball)">
+        <h3>Влиза в MVP</h3>
+        <ul><li>Акаунти за треньори и играчи; търсене или код за покана</li><li>Общ прогрес за всички треньори на играча</li><li>Календар с тренировки и собствени блокове</li><li>План, видим преди тренировката</li><li>Съвети („домашно“), които играчът отмята</li><li>Запис след тренировка и самостоятелни записи</li><li>Push известия за тренировки, планове и съвети</li><li>Английски и български</li></ul>
+      </div>
+      <div class="box">
+        <h3>Не влиза в MVP</h3>
+        <ul><li>Повтарящи се тренировки и работа без интернет</li><li>Мачове, резултати и статистика</li><li>Видео, носими устройства и анализ на ударите</li><li>Плащания, резервации от играча, групови тренировки и академии</li><li>Реклами и абонаменти: идват след MVP-то (вижте <a href="#money">Монетизация</a>)</li><li>Уеб приложение и чат</li><li>Синхронизация с Google или Apple календар (по-късна фаза)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="api">
+  <div class="wrap">
+    <h2>API: 29 ендпойнта в 11 групи</h2>
+    <p class="lead">REST върху MongoDB. Една OpenAPI спецификация, генерирана от схемите на маршрутите, дава клиентите за Swift и Kotlin.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="api stack">
+        <thead><tr><th>Група</th><th>Ендпойнти</th><th>Кой ги ползва</th></tr></thead>
+        <tbody id="apitable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="decisions">
+  <div class="wrap">
+    <h2>Решения от 5 декември 2026</h2>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Въпрос</th><th>Решение</th></tr></thead>
+        <tbody id="dtable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap">
+    <h2>Какво липсва в плана</h2>
+    <p class="note">Тези бележки не са част от плана. Добавени са при прегледа му.</p>
+    <div class="two">
+      <div class="box"><h3>Забравена парола</h3><p>Има вход с имейл и парола, но няма поток за възстановяване на паролата.</p></div>
+      <div class="box"><h3>GDPR</h3><p>Приложението пази лични данни на хора в ЕС, а планът не споменава съгласие, износ или изтриване на данни.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="delete">
+  <div class="wrap">
+    <h2>Изтриването на акаунт е задължително</h2>
+    <p class="lead">Apple и Google не пускат в магазините си приложения, в които може да се създаде акаунт, но не може да се изтрие. Затова изтриването на акаунт трябва да влезе в MVP-то, най-късно във Фаза 4, преди бетата в TestFlight и Google Play. Изискванията са проверени в официалните страници на Apple и Google на 9 декември 2026.</p>
+    <div class="two">
+      <div class="box" style="--k:var(--coach)">
+        <h3>Apple App Store</h3>
+        <ul>
+          <li>Правило 5.1.1(v), в сила от 30 юни 2022: ако приложението позволява създаване на акаунт, потребителят трябва да може да започне изтриването му от самото приложение.</li>
+          <li>Временно деактивиране или замразяване на акаунта не се приема.</li>
+          <li>При Sign in with Apple сървърът трябва да отмени токените на потребителя през Sign in with Apple REST API (<code>auth/revoke</code>).</li>
+        </ul>
+        <p class="note" style="margin-top:10px"><a href="https://developer.apple.com/support/offering-account-deletion-in-your-app/">Offering account deletion in your app</a>, <a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a></p>
+      </div>
+      <div class="box" style="--k:var(--player)">
+        <h3>Google Play</h3>
+        <ul>
+          <li>Изтриването на акаунта и данните към него трябва да може да се започне от приложението.</li>
+          <li>Трябва да има и уеб страница за заявка за изтриване, без да се инсталира приложението. Линкът към нея се попълва във формуляра Data safety в Play Console. Може да е обикновена форма, която се обработва ръчно.</li>
+          <li>Деактивиране или замразяване не се приема. Данни, които се пазят по закон или за сигурност, трябва да са описани в политиката за поверителност.</li>
+        </ul>
+        <p class="note" style="margin-top:10px"><a href="https://support.google.com/googleplay/android-developer/answer/13327111?hl=en">Google Play app account deletion requirements</a></p>
+      </div>
+    </div>
+    <div class="box" style="margin-top:16px;--k:var(--ball)">
+      <h3>Какво добавя това към плана</h3>
+      <ul>
+        <li><b>Екран:</b> бутон „Изтрий акаунта“ с потвърждение в нов екран „Настройки“, и за треньори, и за играчи.</li>
+        <li><b>API:</b> <code>DELETE /me</code>, който изтрива потребителя, връзките му в <code>coach_players</code>, тренировките, записите, съветите и блоковете му, и отменя Apple токените.</li>
+        <li><b>Уеб страница</b> за заявка за изтриване, заради Google Play.</li>
+        <li><b>Решение, което липсва:</b> какво става с бележките и съветите на треньор в историята на играча, когато треньорът изтрие акаунта си. Изтриват ли се или остават анонимни?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band rule" id="money">
+  <div class="wrap">
+    <h2>След MVP: реклами с AdMob и абонамент без реклами</h2>
+    <p class="lead">Етапът след MVP-то, който го няма в оригиналния план: приложението е безплатно с реклами от Google AdMob (така се казва продуктът на Google за реклами в приложения), а абонамент ги маха: месечен за €1,99 или годишен за €11,99. MVP-то и бетата остават без реклами и плащания, както е в плана.</p>
+    <p class="lead"><b>Решено:</b> рекламите са само за играчите. Треньорите никога не виждат реклами, затова абонаментът се предлага само на играчите. Приложението показва реклама само ако <code>role = player</code> и <code>ad_free</code> не е включено. Цени: €1,99 на месец или €11,99 на година. Годишният е с около 50% по-евтин от 12 месечни плащания (€23,88).</p>
+    <figure>
+      <div class="scroll">
+        <svg class="d sd" viewBox="0 0 980 210" role="img" aria-label="Пътят на абонамента: приложението купува през App Store или Google Play, RevenueCat проверява покупката и праща webhook към нашия API, който маркира потребителя като ad_free, и приложението спира рекламите.">
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+          <rect class="np" x="10" y="30" width="200" height="80" rx="10"/>
+          <text class="b" x="24" y="58">Приложението</text>
+          <text class="s" x="24" y="78">бутон „Махни рекламите“</text>
+          <text class="s" x="24" y="96">AdMob банери до тогава</text>
+          <rect class="nd" x="270" y="30" width="200" height="80" rx="10"/>
+          <text class="b" x="284" y="58">App Store / Google Play</text>
+          <text class="s" x="284" y="78">плащане, такса ~15%</text>
+          <text class="s" x="284" y="96">месечно или годишно</text>
+          <rect class="na" x="530" y="30" width="200" height="80" rx="10"/>
+          <text class="b ta" x="544" y="58">RevenueCat</text>
+          <text class="ta" x="544" y="78" font-size="12">проверява покупката</text>
+          <text class="ta" x="544" y="96" font-size="12">и следи подновяването</text>
+          <rect class="nd" x="790" y="30" width="180" height="80" rx="10"/>
+          <text class="b" x="804" y="58">Нашият API</text>
+          <text class="s mo" x="804" y="78">users.ad_free</text>
+          <text class="s" x="804" y="96">и до кога е валиден</text>
+          <path class="e" d="M210 70H266" marker-end="url(#a4)"/>
+          <text class="el" x="238" y="62" text-anchor="middle">купува</text>
+          <path class="e" d="M470 70H526" marker-end="url(#a4)"/>
+          <text class="el" x="498" y="62" text-anchor="middle">статус</text>
+          <path class="e" d="M730 70H786" marker-end="url(#a4)"/>
+          <text class="el" x="758" y="62" text-anchor="middle">webhook</text>
+          <path class="e" d="M880 110V170H110V114" marker-end="url(#a4)"/>
+          <text class="el" x="495" y="162" text-anchor="middle">GET /me връща ad_free: true, приложението спира рекламите</text>
+        </svg>
+      </div>
+      <figcaption>Когато абонаментът изтече или бъде прекратен, RevenueCat праща нов webhook и рекламите се връщат. Статусът се пази и в нашия API, за да важи и на другото устройство на потребителя.</figcaption>
+    </figure>
+
+    <div class="scroll" style="margin-top:20px">
+      <table class="stack">
+        <thead><tr><th></th><th>RevenueCat (препоръчвам)</th><th>Само нативни абонаменти</th></tr></thead>
+        <tbody>
+          <tr><td data-l=""><b>Какво пишем</b></td><td data-l="RevenueCat">Един SDK в iOS и Android и един webhook в API-то</td><td data-l="Нативно">StoreKit 2 в iOS, Play Billing Library в Android и две отделни сървърни интеграции</td></tr>
+          <tr><td data-l=""><b>Проверка на покупките</b></td><td data-l="RevenueCat">Прави я RevenueCat, включително подновявания, възстановявания и отказани плащания</td><td data-l="Нативно">Правим я сами с App Store Server API и Notifications, и с Google Play Developer API и Real-time developer notifications</td></tr>
+          <tr><td data-l=""><b>Цена</b></td><td data-l="RevenueCat">Безплатно до $2 500 приходи на месец, после 1% от приходите</td><td data-l="Нативно">Без такса, но повече код за поддръжка</td></tr>
+          <tr><td data-l=""><b>Рискове</b></td><td data-l="RevenueCat">Зависимост от външна услуга</td><td data-l="Нативно">Грешки в крайните случаи с подновявания и възстановявания, които RevenueCat вече е решил</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">При €1,99 безплатният лимит на RevenueCat стига за над хиляда абоната, така че за MVP-то практически не струва нищо.</p>
+
+    <div class="grid3">
+      <div class="box" style="--k:var(--ball)">
+        <h3>Колко остава за нас</h3>
+        <p><b>Месечен €1,99:</b> €1,99 − 20% ДДС = €1,66, минус 15% такса на магазина = <b>около €1,41</b> на месец.</p>
+        <p><b>Годишен €11,99:</b> €11,99 − 20% ДДС = €9,99, минус 15% = <b>около €8,49</b> на година.</p>
+        <p class="note">За година месечният носи около €16,92, а годишният около €8,49. Сметката е приблизителна: Google въвежда нови такси за ЕИП през 2026, а Apple дава 15% при приходи до $1 млн. годишно (Small Business Program).</p>
+      </div>
+      <div class="box" style="--k:var(--coach)">
+        <h3>Задължително при реклами</h3>
+        <ul>
+          <li>В ЕИП персонализирани реклами могат да се показват само след съгласие през сертифицирана от Google CMP, например Google UMP SDK. Изискването важи от 16 януари 2024.</li>
+          <li>В iOS за персонализирани реклами е нужно и разрешение през App Tracking Transparency.</li>
+          <li>Рекламните данни се декларират в App Privacy и в Data safety.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--player)">
+        <h3>Задължително при абонамент</h3>
+        <ul>
+          <li>Бутон „Възстанови покупките“.</li>
+          <li>Изтриването на акаунта не спира абонамента в App Store. Apple изисква да предупредим потребителя и да му дадем линк за прекратяване на абонамента.</li>
+          <li>Екран със цената, периода и условията на абонамента преди покупката.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box" style="margin-top:16px">
+      <h3>Въпроси, които трябва да решим</h3>
+      <ul>
+        <li><b>Непълнолетни:</b> рекламите са само за играчите, а много от играчите в тениса са деца. За реклами към деца Apple и Google имат по-строги правила, а планът не казва на колко години са потребителите.</li>
+        <li><b>Срок:</b> моята оценка за рекламите и абонамента е около 1–2 седмици след MVP-то, тя не идва от плана.</li>      </ul>
+    </div>
+
+    <h3 style="margin-top:28px;font-size:22px">Споделяне на абонамента: има го само при Apple</h3>
+    <p class="lead">Типичният случай е родител, който плаща за едно или две деца, които тренират тенис.</p>
+    <div class="grid3">
+      <div class="box" style="--k:var(--coach)">
+        <h3>Apple Family Sharing: да</h3>
+        <ul>
+          <li>Включва се за всеки абонамент поотделно в App Store Connect. Един абонамент покрива до 5 членове на семейството.</li>
+          <li>Веднъж включено, не може да се изключи за този абонамент. Може обаче да се включи по-късно по всяко време.</li>
+          <li>RevenueCat отбелязва такъв достъп като <code>FAMILY_SHARED</code>. Той не носи приходи, само маха рекламите.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--player)">
+        <h3>Google Play: не</h3>
+        <ul>
+          <li>Google Play Family Library споделя само еднократни покупки (приложения, игри, филми, книги), не и абонаменти.</li>
+          <li>Ако дете е на Android, абонаментът на родител с iPhone не важи за него.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--ball)">
+        <h3>Наш групов абонамент: избран</h3>
+        <ul>
+          <li>Отделен, по-скъп абонамент, с който платилият прави група и кани други играчи. Нашият API включва <code>ad_free</code> и за тях.</li>
+          <li>Работи независимо от телефона: родител с iPhone може да плати и за дете с Android.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px"><b>Решение:</b> правим наш групов абонамент вместо Apple Family Sharing. Apple Family Sharing остава изключено, защото работи само на iPhone и не може да се изключи, след като веднъж се включи.</p>
+
+    <h3 style="margin-top:28px;font-size:22px">Как работи груповият абонамент</h3>
+    <p class="lead">Груповият абонамент използва същия модел като поканите от треньор: код или линк, който другият играч въвежда.</p>
+    <div class="grid3">
+      <div class="box" style="--k:var(--player)">
+        <h3>Потокът</h3>
+        <ol style="margin:6px 0 0;padding-left:20px">
+          <li>Играч купува груповия абонамент (месечен или годишен) и става собственик на групата.</li>
+          <li>Собственикът споделя код или линк за групата.</li>
+          <li>Друг играч въвежда кода и рекламите му изчезват.</li>
+          <li>Собственикът може да премахва членове, а всеки член може да напусне групата.</li>
+          <li>Ако абонаментът на собственика изтече, рекламите се връщат на всички в групата.</li>
+        </ol>
+      </div>
+      <div class="box" style="--k:var(--coach)">
+        <h3>Какво добавя към базата и API-то</h3>
+        <ul>
+          <li>Нова колекция <code>groups</code>: <code>owner_id</code>, <code>member_ids[]</code>, <code>invite_code</code>, <code>max_members</code>, <code>created_at</code>.</li>
+          <li>При webhook от RevenueCat API-то обновява <code>ad_free</code> на собственика и на всички членове на групата.</li>
+          <li>Ендпойнти: <code>POST /groups</code>, <code>POST /groups/join</code>, <code>DELETE /groups/members/:id</code>, <code>DELETE /groups/me</code>.</li>
+          <li>Нов екран „Моята група“ с членовете, кода за покана и бутоните за премахване и напускане.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--ball)">
+        <h3>Какво трябва да решим</h3>
+        <ul>
+          <li><b>Цена:</b> месечна и годишна цена на груповия абонамент.</li>
+          <li><b>Размер:</b> колко членове може да има една група. Предлагам до 6 души със собственика, колкото е семейство в Apple.</li>
+          <li><b>Членове с личен абонамент:</b> ако член на групата вече плаща личен абонамент, трябва да му подскажем да го прекрати, защото магазинът продължава да го таксува.</li>
+          <li><b>Изтриване на акаунта на собственика:</b> трябва да предупредим, че членовете на групата ще започнат да виждат реклами.</li>
+          <li><b>Плащане от треньор:</b> може ли треньор да купи група за своите играчи, макар че самият той не вижда реклами?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">Груповият абонамент също е след MVP-то. Моята оценка е около 1 седмица отгоре, тя не идва от плана.</p>
+  </div>
+</section>
+
+<section class="band rule" id="question">
+  <div class="wrap">
+    <h2>Отворен въпрос: само тенис, ракетни спортове или всички спортове?</h2>
+    <p class="lead">Планът говори за тенис дневник, но никъде не разделя спортовете. В модела на данните няма поле за спорт, а треньорът по фитнес вече е предвиден като втори треньор на играча. Трябва да решим за кои спортове е приложението.</p>
+    <div class="grid3">
+      <div class="box"><h3>Само тенис</h3><p>Планът остава както е. Името, текстовете и упражненията в плановете са за тенис.</p></div>
+      <div class="box"><h3>Ракетни спортове</h3><p>Тенис, падел, скуош, бадминтон, тенис на маса. Трябва поле за спорт при треньора и при тренировката, и филтър по спорт в търсенето.</p></div>
+      <div class="box"><h3>Всички спортове</h3><p>Същите промени като при ракетните спортове, плюс общи текстове вместо „корт“ и „удари“ и вероятно друго име на приложението.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px;font-size:22px">Ако добавим падел: колко струва</h3>
+    <p class="lead">Падел като втори спорт е евтин, докато тренировките са индивидуални. Скъпото е, че при падела уроците често са групови (2–4 души), а груповите тренировки са извън MVP-то.</p>
+    <div class="scroll" style="margin-top:14px">
+      <table class="stack">
+        <thead><tr><th>Вариант</th><th>Какво се променя</th><th>Оценка</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Вариант"><b>Падел, само индивидуални тренировки</b></td><td data-l="Промени"><span>Поле <code>sport</code> в тренировките, <code>users.sports[]</code>, филтър по спорт в търсенето и в <code>GET /sessions</code>, избор на спорт в регистрацията, профила, тренировката и самостоятелния запис, етикет за спорта в хронологията и календара, ново име и описание в магазините</span></td><td data-l="Оценка">около 1 седмица</td></tr>
+          <tr><td data-l="Вариант"><b>Падел с групови уроци</b></td><td data-l="Промени"><span>Всичко от горния ред плюс <code>sessions.player_ids[]</code> вместо <code>player_id</code>, бележки и съвети за всеки играч в една тренировка, нови правила за достъп (общ план, но лични записи), промени в календара, детайлите и хронологията</span></td><td data-l="Оценка">още 2–3 седмици</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">Оценките са мои, не от плана. Не се променят: входът, връзките треньор–играч, съветите, блоковете в календара, push известията и архитектурата. Плановете са свободен текст, така че ударите при падела не изискват промени. <b>Препоръка:</b> полето <code>sport</code> да влезе в MVP-то още сега, защото по-късно ще трябва миграция на всички стари тренировки. Груповите уроци да останат след MVP-то, а треньорът партньор да каже колко често ги има.</p>
+
+    <h3 style="margin-top:28px;font-size:22px">Кога се избира спортът</h3>
+    <p class="lead">И треньорът, и играчът избират спорт при регистрация, на същата стъпка като ролята и езика. Може да се избере повече от един спорт. При тренировка се предлагат само спортовете, които треньорът и играчът имат общи, а другите спортове на треньора се избират само ако той сам го поиска. Спортовете се променят по всяко време от нов екран „Настройки“, общ за двете роли.</p>
+    <div class="grid3">
+      <div class="box" style="--k:var(--coach)">
+        <h3>Треньор</h3>
+        <ul>
+          <li><b>Регистрация:</b> тенис, падел или двете. Задължително е, защото без спорт треньорът не излиза в търсенето по спорт.</li>
+          <li><b>Нова тренировка:</b> показват се само спортовете, общи с играча. Ако общият спорт е един, той се попълва сам и полето не се показва. Пример: треньор по тенис и падел с играч само по тенис вижда само тенис.</li>
+          <li><b>Друг спорт:</b> останалите спортове на треньора са под „Друг спорт“ и се избират само ако треньорът сам реши, например пробна тренировка по падел.</li>
+          <li><b>Проверка в API-то:</b> тренировката може да е само в спорт от профила на треньора.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--player)">
+        <h3>Играч</h3>
+        <ul>
+          <li><b>Регистрация:</b> „Какво играеш?“ с тенис, падел или двете. Задължително е, защото определя какво вижда по подразбиране в търсенето на треньори.</li>
+          <li><b>Самостоятелен запис:</b> предлагат се само спортовете на играча. При един спорт той се попълва сам. При два играчът избира, като по подразбиране е последният използван.</li>
+          <li><b>Настройки:</b> добавя или маха спортове по всяко време.</li>
+          <li><b>Тренировка с треньор:</b> играчът не избира нищо, спортът идва от тренировката.</li>
+        </ul>
+      </div>
+      <div class="box" style="--k:var(--ball)">
+        <h3>Крайни случаи</h3>
+        <ul>
+          <li>Треньорът сам пуска тренировка по падел на играч само по тенис: тя се вижда с етикет „падел“, но спортовете на играча не се променят без него.</li>
+          <li>Играч само по тенис може да се свърже с треньор по тенис и падел. Връзката не зависи от спорта.</li>
+          <li>Поне един спорт трябва да остане избран.</li>
+          <li>Махнат спорт изчезва от новите тренировки и от търсенето, но историята остава. Старите тренировки винаги пазят своя спорт.</li>
+          <li>Ако треньор маха спорт, по който има бъдещи тренировки, приложението показва колко са. Те остават, докато треньорът не ги отмени.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">В базата: <code>users.sports[]</code> за двете роли и <code>sessions.sport</code> за всяка тренировка с треньор и самостоятелна.</p>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ER диаграма: кутиите се изчисляват от полетата, стрелките от позициите на кутиите
+const HH=30,RH=20,NH=18;
+const T={
+  coach_players:{x:20,y:20,w:260,rows:["_id","coach_id","player_id","status (requested / invited /","  active / declined / removed)","requested_by (player / coach)","invite_code","created_at"],notes:["уникален: coach_id + player_id"]},
+  users:{x:360,y:20,w:290,rows:["_id","role (coach / player)","display_name, avatar_url","time_zone","language (en / bg)","push_token","profile {bio, city, club,","  specialties[], listed}"],notes:["profile е само за треньори","текстов индекс: име, град, клуб"]},
+  sessions:{x:730,y:20,w:270,rows:["_id","player_id","coach_id (null = solo)","kind (coached / solo)","visibility (shared / private)","starts_at, duration_min","location","status (planned/done/cancelled)","plan {focus, drills[], goals}","notes [{author_id, kind,","  body, rating 1–5}]"],emb:[8,10],notes:["plan и notes са вградени","индекси: player_id + starts_at","и coach_id + starts_at"]}
+};
+const h=t=>HH+t.rows.length*RH+8+t.notes.length*NH;
+const low=Math.max(...Object.values(T).map(t=>t.y+h(t)))+50;
+T.calendar_blocks={x:20,y:low,w:260,rows:["_id","coach_id","starts_at, ends_at","kind (court booking /","  time off / other)","note"],notes:["вижда го само авторът"]};
+T.advice_items={x:730,y:low,w:270,rows:["_id","session_id","player_id, coach_id","text","due_by (следващата тренировка)","done_at"],notes:["индекс: player_id + done_at"]};
+const rowY=(t,i)=>t.y+HH+i*RH+RH/2;
+let o='<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>';
+for(const [name,t] of Object.entries(T)){
+  const H=h(t);
+  o+=`<rect class="nd" x="${t.x}" y="${t.y}" width="${t.w}" height="${H}" rx="8"/>`;
+  o+=`<path class="hd" d="M${t.x+1} ${t.y+HH}V${t.y+8}q0-7 7-7H${t.x+t.w-8}q7 0 7 7V${t.y+HH}z"/>`;
+  o+=`<text class="b mo" x="${t.x+12}" y="${t.y+20}">${esc(name)}</text>`;
+  if(t.emb)o+=`<rect class="emb" x="${t.x+4}" y="${t.y+HH+t.emb[0]*RH}" width="${t.w-8}" height="${(t.emb[1]-t.emb[0]+1)*RH}" rx="4"/>`;
+  t.rows.forEach((r,i)=>{o+=`<text class="mo" x="${t.x+12}" y="${t.y+HH+i*RH+15}" font-size="12" xml:space="preserve">${esc(r)}</text>`});
+  t.notes.forEach((n,i)=>{o+=`<text class="s" x="${t.x+12}" y="${t.y+HH+t.rows.length*RH+20+i*NH}">${esc(n)}</text>`});
+}
+const U=T.users,S=T.sessions,CP=T.coach_players,CB=T.calendar_blocks,A=T.advice_items,UB=U.y+h(U);
+const edge=(d,lx,ly,label,anchor)=>`<path class="e" d="${d}" marker-end="url(#a3)"/><text class="el" x="${lx}" y="${ly}" text-anchor="${anchor||'start'}">${esc(label)}</text>`;
+o+=edge(`M${CP.x+CP.w} ${rowY(CP,1)}H${U.x-3}`,(CP.x+CP.w+U.x)/2,rowY(CP,1)-7,'N : 1','middle');
+o+=`<path class="e" d="M${CP.x+CP.w} ${rowY(CP,2)}H${U.x-3}" marker-end="url(#a3)"/>`;
+o+=edge(`M${S.x} ${rowY(S,1)}H${U.x+U.w+3}`,(S.x+U.x+U.w)/2,rowY(S,1)-7,'N : 1','middle');
+o+=`<path class="e" d="M${S.x} ${rowY(S,2)}H${U.x+U.w+3}" marker-end="url(#a3)"/>`;
+o+=edge(`M${A.x+120} ${A.y}V${S.y+h(S)+3}`,A.x+128,A.y-18,'session_id');
+o+=edge(`M${A.x} ${rowY(A,2)}H${U.x+170}V${UB+3}`,U.x+180,rowY(A,2)-8,'player_id, coach_id');
+o+=edge(`M${CB.x+CB.w} ${rowY(CB,1)}H${U.x+100}V${UB+3}`,CB.x+CB.w+10,rowY(CB,1)-8,'coach_id');
+const er=document.getElementById('er');
+er.setAttribute('viewBox',`0 0 1010 ${A.y+h(A)+10}`);
+er.innerHTML=o;
+
+// Фази
+const P=[
+  {n:"1. Основа",s:0,e:2,w:"Node API + MongoDB, схеми + правила за достъп, вход в двете приложения, избор на треньор или играч, намиране на треньор + покана (търсене, заявки, кодове за покана)",g:"Акаунтите са свързани"},
+  {n:"2. Календар на треньора",s:2,e:4,w:"Играчи + собствени блокове, седмичен и месечен изглед, създаване, редакция и отмяна на тренировки, редактор на плана",g:"Треньорът планира седмица"},
+  {n:"3. Цикъл на играча",s:4,e:6,w:"Начален екран на играча, детайли за тренировка, отмятане на съвети, записи на играча + самостоятелни записи, общ изглед на прогреса",g:"Седмичният цикъл работи"},
+  {n:"4. Известия и бета",s:6,e:8,w:"Push чрез APNs + FCM, превод на български, TestFlight + Play internal testing, бета с треньора партньор",g:"Готово за магазините"}
+];
+const MAX=13,pc=v=>v/MAX*100;
+const row=(name,sub,bar)=>`<div class="gr"><div class="nm">${esc(name)}<small>${esc(sub)}</small></div><div class="trk">${bar}<div class="beta" style="left:${pc(10)}%"></div></div></div>`;
+let g=P.map(p=>row(p.n,`седмици ${p.s+1}–${p.e}`,`<div class="bar" style="left:${pc(p.s)}%;width:${pc(p.e-p.s)}%"></div>`)).join('');
+g+=row('Допълнителен обхват','+2 седмици',`<div class="bar x" style="left:${pc(8)}%;width:${pc(2)}%"></div>`);
+g+=row('Без backend разработчик','+2–3 седмици',`<div class="bar y" style="left:${pc(10)}%;width:${pc(3)}%"></div>`);
+g+=`<div class="ax"><div>седмица</div><div>${[0,2,4,6,8,10].map(v=>`<span style="left:${pc(v)}%">${v===10?'10 (бета)':v}</span>`).join('')}</div></div>`;
+document.getElementById('gantt').innerHTML=g;
+document.getElementById('ptable').innerHTML=P.map(p=>`<tr><td data-l="Фаза"><b>${esc(p.n)}</b></td><td data-l="Работа">${esc(p.w)}</td><td data-l="Условие">${esc(p.g)}</td></tr>`).join('');
+
+// API
+const API=[
+  ["Вход",["POST /auth/signup","POST /auth/login","POST /auth/apple","POST /auth/google","POST /auth/refresh"],"всички"],
+  ["Профил",["GET /me","PATCH /me"],"всички: роля, име, часова зона, език, push токен, профил на треньор"],
+  ["Търсене",["GET /coaches/search?q=&city=","GET /coaches/:id/profile"],"играч"],
+  ["Заявки",["POST /join-requests","PATCH /join-requests/:id"],"играчът праща, треньорът приема или отказва"],
+  ["Покани",["POST /invites","POST /invites/accept"],"треньорът взима код, играчът се присъединява"],
+  ["Връзки",["GET /players","DELETE /players/:id","GET /coaches","DELETE /coaches/:id"],"треньор (/players), играч (/coaches)"],
+  ["Хронология",["GET /players/:id/timeline"],"треньор: историята от всички треньори и споделените самостоятелни тренировки"],
+  ["Тренировки",["GET /sessions?from=&to=&player=","POST /sessions","PATCH /sessions/:id","PUT /sessions/:id/plan"],"треньор; играчът създава самостоятелни"],
+  ["Бележки",["POST /sessions/:id/notes"],"треньор (бележка) или играч (запис)"],
+  ["Съвети",["POST /sessions/:id/advice","PATCH /advice/:id"],"треньорът пише, играчът отмята"],
+  ["Блокове",["GET /blocks?from=&to=","POST /blocks","PATCH /blocks/:id","DELETE /blocks/:id"],"треньор"]
+];
+const n=API.reduce((a,r)=>a+r[1].length,0);
+if(n!==29)console.warn('Броят ендпойнти е',n);
+document.getElementById('apitable').innerHTML=API.map(([grp,eps,who])=>`<tr><td data-l="Група"><b>${esc(grp)}</b></td><td data-l=""><div class="ends">${eps.map(e=>{const [m,...p]=e.split(' ');return `<code><span class="mth">${esc(m)}</span> ${esc(p.join(' '))}</code>`}).join('')}</div></td><td data-l="Кой">${esc(who)}</td></tr>`).join('');
+
+// Решения
+const D=[
+  ["Платформи","iOS и Android, и двете напълно нативни (Swift / Kotlin)"],
+  ["Backend","Node.js приложение"],
+  ["База данни","MongoDB"],
+  ["Повече от един треньор на играч","Да, включително няколко треньора по тенис; всички виждат прогреса на играча и върху какво е работил"],
+  ["Намиране на треньори","Играчите се регистрират сами и намират треньори в приложението"],
+  ["Бележките на треньора се виждат от другите треньори на играча","Да"],
+  ["Записи за самостоятелни тренировки","Да"],
+  ["Лични самостоятелни записи","Играчът избира за всеки запис: споделен с треньорите или личен"],
+  ["Блокове в календара на треньора, които не са за играчи","Да"],
+  ["Повтарящи се тренировки","Засега не"],
+  ["Работа без интернет на корта","Не е нужна за MVP-то; приложенията изискват връзка"],
+  ["Езици","Английски и български"],
+  ["Бета тестери","Да; треньорът е партньор в проекта"]
+];
+document.getElementById('dtable').innerHTML=D.map(([q,a])=>`<tr><td data-l="">${esc(q)}</td><td data-l=""><b>${esc(a)}</b></td></tr>`).join('');
+}
+</script>
+</body>
+</html>

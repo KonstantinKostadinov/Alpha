@@ -1,0 +1,58 @@
+import SwiftUI
+
+struct CoachProfileView: View {
+    let coach: Coach
+    /// nil when there is nothing to request: an own coach, or a coach looking at their own profile.
+    var isRequested: Binding<Bool>?
+    var enterCode: (() -> Void)?
+    var photo: Data?
+    /// Only on the coach's own profile.
+    var edit: (() -> Void)?
+
+    var body: some View {
+        List {
+            Section {
+                VStack(spacing: 16) {
+                    PersonHero(name: coach.name, photo: photo, sports: coach.sports, subtitle: "\(coach.club) · \(coach.city)")
+                    if let isRequested { requestButton(isRequested) }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(.init())
+            }
+            if !coach.bio.isEmpty {
+                Section { Text(coach.bio) } header: { SectionHeader("За мен") }
+            }
+            Section {
+                LabeledContent("Клуб", value: coach.club)
+                LabeledContent("Град", value: coach.city)
+            } header: { SectionHeader("Информация") }
+            if !coach.specialties.isEmpty {
+                Section { Text(coach.specialties) } header: { SectionHeader("Специализации") }
+            }
+            if isRequested != nil, let enterCode {
+                Section { Button("Имам код от треньор", action: enterCode) }
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                ShareLink("Сподели профила", item: "\(coach.name), \(coach.club)")
+                if let edit { Button("Редактирай", systemImage: "pencil", action: edit) }
+            }
+        }
+    }
+
+    @ViewBuilder private func requestButton(_ isRequested: Binding<Bool>) -> some View {
+        if isRequested.wrappedValue {
+            Button("Заявката е изпратена", systemImage: "clock") { }.secondaryAction().disabled(true)
+            Button("Отмени заявката") { isRequested.wrappedValue = false }.buttonStyle(.borderless).frame(minHeight: 44)
+        } else {
+            Button("Изпрати заявка") { isRequested.wrappedValue = true }.primaryAction()
+        }
+    }
+}
+
+#Preview {
+    @Previewable @State var requested = false
+    NavigationStack { CoachProfileView(coach: SampleData.coachResults[0], isRequested: $requested) { } }
+}

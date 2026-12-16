@@ -1,0 +1,1018 @@
+{
+  "sourceLanguage" : "bg",
+  "strings" : {
+    "10 минути воле до стена в почивните дни" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 minutes of wall volleys on rest days"
+          }
+        }
+      }
+    },
+    "2 гейма" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 games"
+          }
+        }
+      }
+    },
+    "2 съвета" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 pieces of advice"
+          }
+        }
+      }
+    },
+    "3 нови съвета" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New advice"
+          }
+        }
+      }
+    },
+    "30 подхвърляния без удар — топката пада на една точка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 tosses without hitting, the ball lands on one spot"
+          }
+        }
+      }
+    },
+    "30 пъти, топката пада на една точка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 times, the ball lands on one spot"
+          }
+        }
+      }
+    },
+    "4 серии × 12 сервиса" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 sets × 12 serves"
+          }
+        }
+      }
+    },
+    "70% вкарани втори сервиси" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "70% second serves in"
+          }
+        }
+      }
+    },
+    "Бекхенд по линията" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backhand down the line"
+          }
+        }
+      }
+    },
+    "Бекхенд слайс" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backhand slice"
+          }
+        }
+      }
+    },
+    "Бекхендът влиза, когато не бързам с подготовката." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My backhand goes in when I don’t rush the preparation."
+          }
+        }
+      }
+    },
+    "Бележка на Елена: чете отскока добре, следващата седмица работим на мрежата." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elena’s note: reads the bounce well, next week we work at the net."
+          }
+        }
+      }
+    },
+    "Бележка след тренировката" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note after the session"
+          }
+        }
+      }
+    },
+    "Борис Ангелов" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boris Angelov"
+          }
+        }
+      }
+    },
+    "Вече вижда тренировките и записите ти." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They can now see your sessions and logs."
+          }
+        }
+      }
+    },
+    "Воле до стена" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wall volleys"
+          }
+        }
+      }
+    },
+    "Воле от двете страни" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volleys on both sides"
+          }
+        }
+      }
+    },
+    "Втори сервис — кик" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second serve: kick"
+          }
+        }
+      }
+    },
+    "Втори сервис — кик с повече въртене" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second serve: kick with more spin"
+          }
+        }
+      }
+    },
+    "Втори сервис — подхвърляне" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second serve: toss"
+          }
+        }
+      }
+    },
+    "Георги Иванов" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georgi Ivanov"
+          }
+        }
+      }
+    },
+    "Георги Иванов · до утре" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georgi Ivanov · by tomorrow"
+          }
+        }
+      }
+    },
+    "Георги Иванов добави план за „Втори сервис — кик“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georgi Ivanov added a plan for “Second serve: kick”."
+          }
+        }
+      }
+    },
+    "Георги Иванов: „Кикът вече скача по-високо и стабилно.“" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Georgi Ivanov: “The kick now jumps higher and more consistently.”"
+          }
+        }
+      }
+    },
+    "Гледай точката на контакт до края на бекхенда" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch the contact point until the end of the backhand"
+          }
+        }
+      }
+    },
+    "Десислава Колева" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desislava Koleva"
+          }
+        }
+      }
+    },
+    "Добра работа на краката днес. Кикът вече скача, но при умора подхвърляш твърде напред — прочети съвет 1 преди утре." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good footwork today. The kick is jumping now, but when you get tired you toss too far forward. Read advice 1 before tomorrow."
+          }
+        }
+      }
+    },
+    "Елена Димитрова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elena Dimitrova"
+          }
+        }
+      }
+    },
+    "Елена Димитрова · пт, 11 дек, 07:30" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elena Dimitrova · Fri, 11 Dec, 7:30"
+          }
+        }
+      }
+    },
+    "Елена Димитрова прие заявката ти" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elena Dimitrova accepted your request"
+          }
+        }
+      }
+    },
+    "Закъснявам с подготовката." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My preparation is late."
+          }
+        }
+      }
+    },
+    "Запис 3 от 5" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rated 3 of 5"
+          }
+        }
+      }
+    },
+    "Запис на Мария: бекхендът влиза, когато не бързам с подготовката." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maria’s log: my backhand goes in when I don’t rush the preparation."
+          }
+        }
+      }
+    },
+    "Заявка · вчера" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request · yesterday"
+          }
+        }
+      }
+    },
+    "Заявка · преди 2 ч" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request · 2 h ago"
+          }
+        }
+      }
+    },
+    "Ива Маринова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iva Marinova"
+          }
+        }
+      }
+    },
+    "Иван Колев" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ivan Kolev"
+          }
+        }
+      }
+    },
+    "Иван Петров" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ivan Petrov"
+          }
+        }
+      }
+    },
+    "Игра до 7 само с втори сервис" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game to 7, second serves only"
+          }
+        }
+      }
+    },
+    "Игра на мрежата" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net play"
+          }
+        }
+      }
+    },
+    "Игра от стъклото" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing off the glass"
+          }
+        }
+      }
+    },
+    "Калина Тодорова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalina Todorova"
+          }
+        }
+      }
+    },
+    "Калоян Георгиев" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaloyan Georgiev"
+          }
+        }
+      }
+    },
+    "Кик сервис към бекхенда" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kick serve to the backhand"
+          }
+        }
+      }
+    },
+    "Кикът вече скача по-високо и стабилно. При умора подхвърляш твърде напред и губиш въртенето. Следващия път започваме с подхвърлянията." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The kick now jumps higher and more consistently. When tired, you toss too far forward and lose the spin. Next time we start with the toss."
+          }
+        }
+      }
+    },
+    "Кикът вече скача по-високо. Подхвърлянето бяга напред, когато се уморя." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The kick jumps higher now. My toss drifts forward when I get tired."
+          }
+        }
+      }
+    },
+    "Мария Петрова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maria Petrova"
+          }
+        }
+      }
+    },
+    "Мария Петрова (ти)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maria Petrova (you)"
+          }
+        }
+      }
+    },
+    "Мартин Генов" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Martin Genov"
+          }
+        }
+      }
+    },
+    "Мач-тренировка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match practice"
+          }
+        }
+      }
+    },
+    "Най-добрата ми тренировка по падел досега." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My best padel session so far."
+          }
+        }
+      }
+    },
+    "Николай Стоянов" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nikolay Stoyanov"
+          }
+        }
+      }
+    },
+    "Ния Петрова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nia Petrova"
+          }
+        }
+      }
+    },
+    "Нов план за утре" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New plan for tomorrow"
+          }
+        }
+      }
+    },
+    "Нова тренировка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New session"
+          }
+        }
+      }
+    },
+    "От Елена Димитрова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From Elena Dimitrova"
+          }
+        }
+      }
+    },
+    "Отметнат съвет" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advice ticked off"
+          }
+        }
+      }
+    },
+    "Отскок от задното стъкло" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce off the back glass"
+          }
+        }
+      }
+    },
+    "Оценка 4 от 5 · споделена" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rating 4 of 5 · shared"
+          }
+        }
+      }
+    },
+    "Още не усещам разстоянието." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don’t feel the distance yet."
+          }
+        }
+      }
+    },
+    "Падел клуб Изток" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padel Club Iztok"
+          }
+        }
+      }
+    },
+    "План · запис 4 от 5 · 3 съвета" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan · rated 4 of 5 · 3 pieces of advice"
+          }
+        }
+      }
+    },
+    "Подхвърляй топката над лявото рамо при кик сервиса" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toss over your left shoulder on the kick serve"
+          }
+        }
+      }
+    },
+    "Подхвърляне без удар" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toss without hitting"
+          }
+        }
+      }
+    },
+    "Подхвърляния без удар" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tosses without hitting"
+          }
+        }
+      }
+    },
+    "Последните два гейма бяха най-добри. Ръката ме умори към края." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last two games were my best. My arm got tired towards the end."
+          }
+        }
+      }
+    },
+    "Присъедини се на 2 дек" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joined on 2 Dec"
+          }
+        }
+      }
+    },
+    "Работа на краката" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Footwork"
+          }
+        }
+      }
+    },
+    "Работя с играчи, които искат да играят турнири. Всяка тренировка е с ясен план и домашно между тренировките." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I work with players who want to compete. Every session has a clear plan, and there is homework in between."
+          }
+        }
+      }
+    },
+    "Разтягане на прасците след всяка тренировка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stretch your calves after every session"
+          }
+        }
+      }
+    },
+    "Ретур на втори сервис" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Second serve return"
+          }
+        }
+      }
+    },
+    "С Елена Димитрова · 90 мин" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Elena Dimitrova · 90 min"
+          }
+        }
+      }
+    },
+    "С теб · 90 мин" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With you · 90 min"
+          }
+        }
+      }
+    },
+    "Самостоятелна · 60 мин" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo · 60 min"
+          }
+        }
+      }
+    },
+    "Сервис — кик и подхвърляне" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve: kick and toss"
+          }
+        }
+      }
+    },
+    "Сервис, бекхенд, начинаещи" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve, backhand, beginners"
+          }
+        }
+      }
+    },
+    "Сервис, състезатели, тактика, двойки" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serve, competition, tactics, doubles"
+          }
+        }
+      }
+    },
+    "Симона Асенова" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simona Asenova"
+          }
+        }
+      }
+    },
+    "Слайсът остава ниско." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The slice stays low."
+          }
+        }
+      }
+    },
+    "Собственик" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Owner"
+          }
+        }
+      }
+    },
+    "София" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofia"
+          }
+        }
+      }
+    },
+    "Спечелих втория сет със 7:5." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I won the second set 7–5."
+          }
+        }
+      }
+    },
+    "Стой странично, когато топката отскача от стъклото" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stay side-on when the ball comes off the glass"
+          }
+        }
+      }
+    },
+    "ТК Академик" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TC Akademik"
+          }
+        }
+      }
+    },
+    "ТК Академик, корт 3" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TC Akademik, court 3"
+          }
+        }
+      }
+    },
+    "ТК Диана" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TC Diana"
+          }
+        }
+      }
+    },
+    "ТК Лекс" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TC Lex"
+          }
+        }
+      }
+    },
+    "Твоята бележка: кикът скача по-високо; при умора подхвърля напред." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your note: the kick jumps higher; tosses forward when tired."
+          }
+        }
+      }
+    },
+    "Топката вече пада на едно място." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ball now lands in one place."
+          }
+        }
+      }
+    },
+    "Тренирам деца и възрастни от 12 години. След всяка тренировка получаваш бележка и съвети за следващата." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have coached children and adults for 12 years. After every session you get a note and advice for the next one."
+          }
+        }
+      }
+    },
+    "Форхенд от средата" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forehand from the middle"
+          }
+        }
+      }
+    },
+    "Четеш отскока добре. Следващата седмица работим на мрежата." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You read the bounce well. Next week we work at the net."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

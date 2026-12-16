@@ -1,0 +1,137 @@
+import Testing
+@testable import TennisDiary
+
+struct SportTagTests {
+    @Test func tagIsHiddenOnlyForTheViewersSingleSport() {
+        #expect(!Sport.tennis.needsTag(for: [.tennis]))
+        #expect(Sport.padel.needsTag(for: [.tennis]))
+        #expect(Sport.tennis.needsTag(for: [.tennis, .padel]))
+    }
+}
+
+struct EditTrainingTests {
+    private let both: [Sport] = [.tennis, .padel]
+
+    @Test func oneCommonSportHidesTheField() {
+        let model = EditTrainingViewModel(coachSports: both, player: SampleData.ivan)
+        #expect(model.sportChoice == .hidden)
+        #expect(model.sport == .tennis)
+        #expect(model.canChooseOtherSport)
+    }
+
+    @Test func twoCommonSportsStartWithTheLastOneUsed() {
+        var player = SampleData.maria
+        player.lastSport = .padel
+        let model = EditTrainingViewModel(coachSports: both, player: player)
+        #expect(model.sportChoice == .segmented(both))
+        #expect(model.sport == .padel)
+        #expect(!model.canChooseOtherSport)
+    }
+
+    @Test func otherSportOffersEverythingAndWarns() {
+        let model = EditTrainingViewModel(coachSports: both, player: SampleData.ivan)
+        model.chooseOtherSport()
+        #expect(model.sportChoice == .menu(both))
+        #expect(model.sport == .padel)
+        #expect(model.isSportMissingFromPlayer)
+    }
+
+    @Test func noCommonSportOffersTheCoachsSportsAndWarns() {
+        let model = EditTrainingViewModel(coachSports: [.tennis], player: SampleData.nia)
+        #expect(model.sportChoice == .menu([.tennis]))
+        #expect(model.isSportMissingFromPlayer)
+    }
+
+    @Test func changingThePlayerRecalculatesTheSport() {
+        let model = EditTrainingViewModel(coachSports: both, player: SampleData.ivan)
+        model.chooseOtherSport()
+        model.player = SampleData.nia
+        #expect(model.sportChoice == .hidden)
+        #expect(model.sport == .padel)
+        #expect(!model.isSportMissingFromPlayer)
+    }
+}
+
+struct SportsTests {
+    @Test func lastSportStays() {
+        let model = SportsViewModel(sports: [.tennis])
+        model.toggle(.tennis)
+        #expect(model.sports == [.tennis])
+        #expect(model.showsLastSportError)
+    }
+
+    @Test func playerRemovesASportWithoutAQuestion() {
+        let model = SportsViewModel(sports: [.tennis, .padel])
+        model.toggle(.padel)
+        #expect(model.sports == [.tennis])
+        #expect(model.pendingRemoval == nil)
+    }
+
+    @Test func coachConfirmsWhenTrainingsAreAhead() {
+        let upcoming = CalendarViewModel().upcomingTrainings
+        #expect(upcoming[.padel] == 3)
+        let model = SportsViewModel(sports: [.tennis, .padel], upcoming: upcoming)
+        model.toggle(.padel)
+        #expect(model.pendingRemoval == .padel)
+        #expect(model.sports == [.tennis, .padel])
+        model.confirmRemoval(of: .padel)
+        #expect(model.sports == [.tennis])
+    }
+}
+
+struct AccountTests {
+    @Test func registrationNamesTheNextMissingThing() {
+        let model = EmailAuthViewModel(mode: .register, role: .player)
+        model.email = "maria@example"
+        #expect(model.hint == "Въведи имейл.")
+        model.email = "maria@example.com"
+        model.newPassword = "1234567"
+        #expect(model.hint == "Паролата трябва да е поне 8 символа.")
+        model.newPassword = "12345678"
+        model.confirmation = "12345679"
+        #expect(model.hint == "Паролите не съвпадат.")
+        model.confirmation = "12345678"
+        #expect(model.hint == "Избери поне един спорт.")
+        model.toggle(.tennis)
+        #expect(model.hint == nil)
+    }
+
+    @Test func deletingNeedsTheRightPassword() async {
+        let model = DeleteAccountViewModel(role: .player, email: "maria@example.com", delay: .zero)
+        model.confirm()
+        model.password = "wrong"
+        await model.delete()
+        #expect(model.isPasswordWrong)
+        #expect(model.step == .password)
+        model.password = SampleData.password
+        await model.delete()
+        #expect(model.step == .done)
+    }
+}
+
+struct ListTests {
+    @Test func coachSearchCombinesCitySportAndText() {
+        let model = FindCoachesViewModel(sports: [.padel])
+        #expect(model.results.map(\.id) == ["nikolay", "martin"])
+        model.query = "изток"
+        #expect(model.results.map(\.id) == ["martin"])
+        model.query = ""
+        model.toggle(.sport(.padel))
+        #expect(model.results.count == 4)
+    }
+
+    @Test func calendarFiltersHideBlocks() {
+        let model = CalendarViewModel()
+        #expect(model.entries(on: model.selectedDay).count == 5)
+        model.sportFilter = .padel
+        #expect(model.entries(on: model.selectedDay).map(\.id) == ["nia"])
+    }
+
+    @Test func datesReadAsInTheDesign() {
+        let date = SampleData.date(7, 18)
+        #expect(date.shortDay == "пн, 7 дек")
+        #expect(date.longDay == "Понеделник, 7 декември")
+        #expect(date.time == "18:00")
+        #expect(SampleData.date(10).relativeDay(to: SampleData.now) == "утре")
+    }
+}
