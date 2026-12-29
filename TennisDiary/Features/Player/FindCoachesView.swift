@@ -91,7 +91,7 @@ struct FindCoachesView: View {
     private func rows(_ coaches: [Coach], showsClub: Bool) -> some View {
         ForEach(coaches) { coach in
             NavigationLink(value: PlayerCoordinator.Route.coach(coach)) {
-                PersonRow(name: coach.name, sports: coach.sports, text: showsClub ? coach.club : nil)
+                PersonRow(name: coach.name, sports: coach.sports, text: showsClub ? coach.clubOrCity : nil)
             }
         }
     }

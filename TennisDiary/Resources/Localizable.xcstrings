@@ -2819,12 +2819,12 @@
         }
       }
     },
-    "Попълни клуб и град, за да те намират играчите." : {
+    "Попълни град, за да те намират играчите." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add your club and city so players can find you."
+            "value" : "Add your city so players can find you."
           }
         }
       }

@@ -140,6 +140,15 @@ struct ListTests {
         #expect(model.results.count == 4)
     }
 
+    @Test func coachWithoutAClubShowsTheCity() {
+        var coach = SampleData.georgi
+        #expect(coach.place == "ТК Академик · София")
+        #expect(coach.clubOrCity == "ТК Академик")
+        coach.club = ""
+        #expect(coach.place == "София")
+        #expect(coach.clubOrCity == "София")
+    }
+
     @Test func calendarFiltersHideBlocks() {
         let model = CalendarViewModel()
         #expect(model.entries(on: model.selectedDay).count == 5)

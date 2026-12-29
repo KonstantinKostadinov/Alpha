@@ -15,7 +15,7 @@ struct JoinCodeView: View {
                     CodeField(code: $code)
                     if let coach {
                         HStack {
-                            PersonRow(name: coach.name, text: "\(coach.club) · \(coach.city)")
+                            PersonRow(name: coach.name, text: coach.place)
                             Spacer()
                             Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(.green).accessibilityHidden(true)
                         }

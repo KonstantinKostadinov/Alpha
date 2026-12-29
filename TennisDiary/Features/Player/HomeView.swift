@@ -40,7 +40,7 @@ struct HomeView: View {
                     .padding(.vertical, 5)
                     .background(.ball, in: .rect(cornerRadius: 18))
                 Text(next.title).font(.title2.bold())
-                SportTags(sports: next.sport.needsTag(for: sports) ? [next.sport] : [], text: "\(next.coach.name) · \(next.coach.club)")
+                SportTags(sports: next.sport.needsTag(for: sports) ? [next.sport] : [], text: "\(next.coach.name) · \(next.coach.clubOrCity)")
             }
             .padding(.vertical, 4)
             .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }

@@ -11,7 +11,7 @@ struct JoinRequestView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { PersonRow(name: coach.name, sports: coach.sports, text: coach.club) }
+                Section { PersonRow(name: coach.name, sports: coach.sports, text: coach.clubOrCity) }
                 Section {
                     TextField("Например: играя от година и искам да подобря сервиса си", text: $message, axis: .vertical).lineLimit(4...)
                 } header: { SectionHeader("Съобщение до треньора") } footer: {

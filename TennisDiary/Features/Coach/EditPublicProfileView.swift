@@ -13,16 +13,24 @@ struct EditPublicProfileView: View {
         _coach = State(initialValue: coach)
     }
 
-    private var isComplete: Bool { !coach.club.isEmpty && !coach.city.isEmpty }
+    /// Spaces alone don't count as a club or a city.
+    private var trimmed: Coach {
+        var coach = coach
+        coach.club = coach.club.trimmingCharacters(in: .whitespaces)
+        coach.city = coach.city.trimmingCharacters(in: .whitespaces)
+        return coach
+    }
+
+    private var isComplete: Bool { !trimmed.city.isEmpty }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    LabeledContent("Клуб") { TextField("Клуб", text: $coach.club).multilineTextAlignment(.trailing) }
+                    LabeledContent("Клуб") { TextField("По желание", text: $coach.club).multilineTextAlignment(.trailing) }
                     LabeledContent("Град") { TextField("Град", text: $coach.city).multilineTextAlignment(.trailing).textContentType(.addressCity) }
                 } header: { SectionHeader("Информация") } footer: {
-                    SectionFooter(isComplete ? "Играчите те търсят по име, клуб и град." : "Попълни клуб и град, за да те намират играчите.")
+                    SectionFooter(isComplete ? "Играчите те търсят по име, клуб и град." : "Попълни град, за да те намират играчите.")
                 }
                 Section { TextField("Например: сервис, двойки, начинаещи", text: $coach.specialties, axis: .vertical) } header: { SectionHeader("Специализации") }
                 Section {
@@ -33,7 +41,7 @@ struct EditPublicProfileView: View {
             }
             .navigationTitle("Публичен профил")
             .navigationBarTitleDisplayMode(.inline)
-            .sheetToolbar(confirm: "Запази", isDisabled: !isComplete, hasChanges: coach != original) { save(coach) }
+            .sheetToolbar(confirm: "Запази", isDisabled: !isComplete, hasChanges: coach != original) { save(trimmed) }
             .onChange(of: coach.bio) { _, new in
                 if new.count > Self.bioLimit { coach.bio = String(new.prefix(Self.bioLimit)) }
             }

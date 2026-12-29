@@ -7,10 +7,16 @@ nonisolated struct Coach: Identifiable, Hashable, Sendable {
     /// Required for coaches. Only their own players see it.
     var phone = ""
     var sports: [Sport]
-    var club: String
+    /// Empty for a coach without a club.
+    var club = ""
     var city = SampleData.city
     var bio = ""
     var specialties = ""
+
+    /// "ТК Академик · София", or only the city.
+    var place: String { club.isEmpty ? city : "\(club) · \(city)" }
+    /// Where there is room for one of the two.
+    var clubOrCity: String { club.isEmpty ? city : club }
 }
 
 nonisolated struct Player: Identifiable, Hashable, Sendable {

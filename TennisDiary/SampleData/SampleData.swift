@@ -34,7 +34,7 @@ nonisolated enum SampleData {
             bio: t("Работя с играчи, които искат да играят турнири. Всяка тренировка е с ясен план и домашно между тренировките."),
             specialties: t("Сервис, състезатели, тактика, двойки")
         ),
-        Coach(id: "desislava", name: t("Десислава Колева"), sports: [.tennis], club: t("ТК Академик")),
+        Coach(id: "desislava", name: t("Десислава Колева"), sports: [.tennis]),
         Coach(id: "martin", name: t("Мартин Генов"), sports: [.padel], club: t("Падел клуб Изток")),
         Coach(id: "iva", name: t("Ива Маринова"), sports: [.tennis], club: t("ТК Диана")),
     ]

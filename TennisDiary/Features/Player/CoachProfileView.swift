@@ -17,7 +17,7 @@ struct CoachProfileView: View {
         List {
             Section {
                 VStack(spacing: 16) {
-                    PersonHero(name: coach.name, photo: photo, sports: coach.sports, subtitle: "\(coach.club) · \(coach.city)")
+                    PersonHero(name: coach.name, photo: photo, sports: coach.sports, subtitle: coach.place)
                     if let isRequested { requestButton(isRequested) }
                 }
                 .listRowBackground(Color.clear)
@@ -27,7 +27,7 @@ struct CoachProfileView: View {
                 Section { Text(coach.bio) } header: { SectionHeader("За мен") }
             }
             Section {
-                LabeledContent("Клуб", value: coach.club)
+                if !coach.club.isEmpty { LabeledContent("Клуб", value: coach.club) }
                 LabeledContent("Град", value: coach.city)
                 if showsPhone && !coach.phone.isEmpty { PhoneRow(phone: coach.phone) }
             } header: { SectionHeader("Информация") }
@@ -41,7 +41,7 @@ struct CoachProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
-                ShareLink("Сподели профила", item: "\(coach.name), \(coach.club)")
+                ShareLink("Сподели профила", item: "\(coach.name), \(coach.clubOrCity)")
                 if let edit { Button("Редактирай", systemImage: "pencil", action: edit) }
             }
         }

@@ -67,6 +67,6 @@ Open advice has a section per deadline, the closest first. Today, tomorrow and o
 
 - **Phone:** required for coaches, also at sign-up, optional for players. Only connected people see it: on the coach's profile for their players, on the player's progress for their coaches. Never in search or on a request.
 - **Edit profile (sheet),** both roles: photo, name, phone. The photo picker is the system one and needs no permission. The email is read-only.
-- **Public profile (sheet),** coach: club, city, specialties, bio up to 300 characters. Opens from the pencil on the coach's own public profile.
+- **Public profile (sheet),** coach: city, and optionally club, specialties, bio up to 300 characters. Opens from the pencil on the coach's own public profile.
 - **Language:** the row in Settings and the globe on the welcome screen open the app's page in iOS Settings. iOS restarts the app in the new language.
 - **Terms and Privacy:** a sheet. The legal text has to come from a lawyer.
