@@ -25,6 +25,20 @@ nonisolated struct CalendarEntry: Identifiable, Hashable, Sendable {
 
     var player: Player? { training?.player }
     var sport: Sport? { training?.sport }
+
+    /// From midnight to midnight, one or more days.
+    var isAllDay: Bool { [start, end].allSatisfy { Calendar.current.startOfDay(for: $0) == $0 } }
+
+    /// "Четвъртък, 10 декември · 12:30–14:00", "Чт, 24 дек – сб, 26 дек" or "Пн, 7 дек, 18:00 – вт, 8 дек, 09:00"
+    var timeText: String {
+        // An all-day entry ends at the next midnight, but people expect to see its last day.
+        let last = isAllDay ? end.addingTimeInterval(-60) : end
+        if Calendar.current.isDate(start, inSameDayAs: last) {
+            return "\(start.longDay) · \(isAllDay ? String(localized: "Цял ден") : start.timeRange(to: end))"
+        }
+        let text = isAllDay ? "\(start.shortDay) – \(last.shortDay)" : "\(start.shortDay), \(start.time) – \(end.shortDay), \(end.time)"
+        return text.capitalizedFirst
+    }
 }
 
 nonisolated struct CoachedTraining: Hashable, Sendable {

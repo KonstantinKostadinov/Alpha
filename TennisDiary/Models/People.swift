@@ -4,6 +4,8 @@ nonisolated struct Coach: Identifiable, Hashable, Sendable {
     let id: String
     var name: String
     var email = ""
+    /// Required for coaches. Only their own players see it.
+    var phone = ""
     var sports: [Sport]
     var club: String
     var city = SampleData.city
@@ -15,6 +17,8 @@ nonisolated struct Player: Identifiable, Hashable, Sendable {
     let id: String
     var name: String
     var email = ""
+    /// Empty when not given. Only the player's own coaches see it.
+    var phone = ""
     var sports: [Sport]
     var lastSession: Date?
     var openAdviceCount = 0
@@ -28,6 +32,7 @@ nonisolated struct JoinRequest: Identifiable, Hashable, Sendable {
     let id: String
     let name: String
     let sentText: String
+    var message = ""
 }
 
 nonisolated struct GroupMember: Identifiable, Hashable, Sendable {

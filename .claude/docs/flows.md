@@ -33,7 +33,10 @@ Empty diary: explanation and "Запиши тренировка". Nothing for a 
 
 1. **Calendar**, "+": "Тренировка" or "Блок".
 2. **Block (sheet).** Kind, all day, start, end, note. Moving the start keeps the length. A block can span days.
-3. Tapping a block opens the same sheet, with "Изтрий блока" at the bottom.
+3. **Booked trainings in that time** are listed in the sheet. "Отмени тренировките" is off at first; when on, it cancels all of them and offers a message to the players. Only trainings that have not started. They don't come back when the block is deleted.
+4. Tapping a block opens **its own screen**, like a training: pencil to edit, "Изтрий блока" at the bottom. A swipe on the row deletes it too.
+
+In the calendar a dot means a training, also with a player filter. A date is red only when one block takes the whole day.
 
 ## 4. Forgotten password
 
@@ -50,9 +53,20 @@ Going back keeps what was typed. A code was chosen over a link because it needs 
 
 Ask for push permission after the first coach is linked, never at launch.
 
+## 5b. Request to a coach (player)
+
+1. **Coach's profile:** "Изпрати заявка".
+2. **Request (sheet).** Optional message, up to 300 characters.
+3. The coach sees it in **Players**, above "Приеми" and "Откажи".
+
+## 5c. Advice by deadline (player)
+
+Open advice has a section per deadline, the closest first. Today, tomorrow and overdue: red. In 2 days: yellow. Later: plain header.
+
 ## 6. Profile
 
-- **Edit profile (sheet),** both roles: photo, name. The photo picker is the system one and needs no permission. The email is read-only.
+- **Phone:** required for coaches, also at sign-up, optional for players. Only connected people see it: on the coach's profile for their players, on the player's progress for their coaches. Never in search or on a request.
+- **Edit profile (sheet),** both roles: photo, name, phone. The photo picker is the system one and needs no permission. The email is read-only.
 - **Public profile (sheet),** coach: club, city, specialties, bio up to 300 characters. Opens from the pencil on the coach's own public profile.
 - **Language:** the row in Settings and the globe on the welcome screen open the app's page in iOS Settings. iOS restarts the app in the new language.
 - **Terms and Privacy:** a sheet. The legal text has to come from a lawyer.

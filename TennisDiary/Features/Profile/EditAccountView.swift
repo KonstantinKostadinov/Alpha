@@ -3,25 +3,30 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Photo and name, for both roles. The system photo picker needs no permission.
+/// Photo, name and phone, for both roles. The system photo picker needs no permission.
 struct EditAccountView: View {
+    let role: Role
     let email: String
-    let save: (String, Data?) -> Void
+    let save: (String, String, Data?) -> Void
     @State private var name: String
+    @State private var phone: String
     @State private var photo: Data?
     @State private var pickedItem: PhotosPickerItem?
     @State private var photoFailed = false
-    private let original: (name: String, photo: Data?)
+    private let original: (name: String, phone: String, photo: Data?)
 
-    init(name: String, email: String, photo: Data?, save: @escaping (String, Data?) -> Void) {
+    init(role: Role, name: String, email: String, phone: String, photo: Data?, save: @escaping (String, String, Data?) -> Void) {
+        self.role = role
         self.email = email
         self.save = save
-        original = (name, photo)
+        original = (name, phone, photo)
         _name = State(initialValue: name)
+        _phone = State(initialValue: phone)
         _photo = State(initialValue: photo)
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
+    private var trimmedPhone: String { phone.trimmingCharacters(in: .whitespaces) }
 
     var body: some View {
         NavigationStack {
@@ -46,6 +51,7 @@ struct EditAccountView: View {
                 Section {
                     TextField("Име и фамилия", text: $name).textContentType(.name).textInputAutocapitalization(.words).submitLabel(.done)
                 } header: { SectionHeader("Име") }
+                PhoneSection(phone: $phone, role: role)
                 Section { LabeledContent("Имейл", value: email) } footer: {
                     SectionFooter("Имейлът е за вход и не се сменя оттук.")
                 }
@@ -53,8 +59,9 @@ struct EditAccountView: View {
             .navigationTitle("Редакция на профила")
             .navigationBarTitleDisplayMode(.inline)
             .sheetToolbar(
-                confirm: "Запази", isDisabled: trimmedName.isEmpty, hasChanges: trimmedName != original.name || photo != original.photo
-            ) { save(trimmedName, photo) }
+                confirm: "Запази", isDisabled: trimmedName.isEmpty || !PhoneRules.isValid(phone, for: role),
+                hasChanges: (trimmedName, trimmedPhone, photo) != original
+            ) { save(trimmedName, trimmedPhone, photo) }
         }
         .task(id: pickedItem) {
             guard let pickedItem else { return }
@@ -85,4 +92,4 @@ nonisolated enum PhotoResizer {
     }
 }
 
-#Preview { EditAccountView(name: "Мария Петрова", email: "maria@example.com", photo: nil) { _, _ in } }
+#Preview { EditAccountView(role: .player, name: "Мария Петрова", email: "maria@example.com", phone: "", photo: nil) { _, _, _ in } }

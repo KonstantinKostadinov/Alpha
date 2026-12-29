@@ -61,6 +61,8 @@ struct EmailAuthView: View {
             }
         }
 
+        if model.role == .coach { PhoneSection(phone: $model.phone, role: .coach) }
+
         Section {
             SportPicker(selection: model.sports, toggle: model.toggle)
         } header: {

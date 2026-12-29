@@ -34,7 +34,12 @@ struct LogSessionView: View {
                 if model.sports.count > 1 {
                     Section { SportField(sports: model.sports, selection: $model.session.sport) }
                 }
-                Section { ScheduleFields(start: $model.session.start, minutes: $model.session.minutes) }
+                Section {
+                    ScheduleFields(start: $model.session.start, minutes: $model.session.minutes)
+                    sharedRow
+                } footer: {
+                    SectionFooter(model.session.isShared ? "Всички твои треньори ще виждат записа в хронологията ти." : "Само ти виждаш този запис.")
+                }
                 Section {
                     TextField("Например: сервис и подхвърляне", text: $model.session.focus, axis: .vertical)
                 } header: { SectionHeader("Върху какво работих") }
@@ -42,17 +47,6 @@ struct LogSessionView: View {
                 Section {
                     TextField("Какво се получи, какво не, как се чувстваш…", text: $model.session.notes, axis: .vertical).lineLimit(3...)
                 } header: { SectionHeader("Бележки") }
-                Section {
-                    Picker("Кой вижда записа", selection: $model.session.isShared) {
-                        Text("Споделена").tag(true)
-                        Text("Лична").tag(false)
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(.init())
-                } header: { SectionHeader("Кой вижда записа") } footer: {
-                    SectionFooter(model.session.isShared ? "Всички твои треньори ще виждат записа в хронологията ти." : "Само ти виждаш този запис.")
-                }
                 if !model.isNew {
                     Section {
                         Button { asksToDelete = true } label: { Text("Изтрий тренировката").foregroundStyle(.danger) }
@@ -72,6 +66,22 @@ struct LogSessionView: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheetToolbar(confirm: "Запази", isDisabled: !model.canSave, hasChanges: model.hasChanges) { save(model.session) }
         }
+    }
+
+    private var sharedRow: some View {
+        Button { model.session.isShared.toggle() } label: {
+            HStack {
+                Text("Споделена с треньорите")
+                Spacer()
+                Image(systemName: model.session.isShared ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(model.session.isShared ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(model.session.isShared ? .isSelected : [])
+        .sensoryFeedback(.selection, trigger: model.session.isShared)
     }
 }
 

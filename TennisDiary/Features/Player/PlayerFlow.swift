@@ -7,6 +7,7 @@ final class PlayerCoordinator {
     enum Sheet: Identifiable, Hashable {
         case joinCode, paywall, sports, editAccount, deleteAccount
         case trainingLog(Training)
+        case joinRequest(Coach)
         /// nil for a new one.
         case soloSession(SoloSession?)
         var id: Self { self }
@@ -73,6 +74,9 @@ struct PlayerFlowView: View {
                         if let session { coordinator.diary.delete(session.id) }
                     }
                 case .joinCode: JoinCodeView()
+                case .joinRequest(let coach):
+                    // shortcut: the message is dropped, send it with POST /join-requests when the API exists
+                    JoinRequestView(coach: coach) { _ in coordinator.profile.requestedCoachIDs.insert(coach.id) }
                 case .paywall: PaywallView()
                 case .sports:
                     SportsSheet(model: SportsViewModel(sports: coordinator.profile.player.sports), footer: "Историята ти остава, ако махнеш спорт.") {
@@ -82,9 +86,12 @@ struct PlayerFlowView: View {
                     TrainingLogView(training: training, log: coordinator.diary.logs[training.id]) { coordinator.diary.logs[training.id] = $0 }
                 case .editAccount:
                     let profile = coordinator.profile
-                    EditAccountView(name: profile.player.name, email: profile.player.email, photo: profile.photo) {
+                    EditAccountView(
+                        role: .player, name: profile.player.name, email: profile.player.email, phone: profile.player.phone, photo: profile.photo
+                    ) {
                         profile.player.name = $0
-                        profile.photo = $1
+                        profile.player.phone = $1
+                        profile.photo = $2
                     }
                 case .deleteAccount: DeleteAccountView(model: DeleteAccountViewModel(role: .player, email: coordinator.profile.player.email))
                 }
@@ -109,9 +116,13 @@ struct PlayerFlowView: View {
     private func coachProfile(_ coach: Coach) -> some View {
         let profile = coordinator.profile
         let isLinked = profile.coaches.contains { $0.id == coach.id }
-        return CoachProfileView(coach: coach, isRequested: isLinked ? nil : Bindable(profile).requestedCoachIDs.contains(coach.id)) {
-            coordinator.sheet = .joinCode
-        }
+        return CoachProfileView(
+            coach: coach,
+            isRequested: isLinked ? nil : Bindable(profile).requestedCoachIDs.contains(coach.id),
+            request: { coordinator.sheet = .joinRequest(coach) },
+            enterCode: { coordinator.sheet = .joinCode },
+            showsPhone: isLinked
+        )
     }
 }
 

@@ -11,6 +11,8 @@ final class EmailAuthViewModel {
     var password = ""
     var newPassword = ""
     var confirmation = ""
+    /// Asked only from coaches. Players can add it later in the profile.
+    var phone = ""
     private(set) var sports: Set<Sport> = []
 
     init(mode: Mode, role: Role) {
@@ -31,6 +33,7 @@ final class EmailAuthViewModel {
         case .register:
             if !email.isValidEmail { return String(localized: "Въведи имейл.") }
             if let hint = PasswordRules.hint(newPassword, confirmation: confirmation) { return hint }
+            if !PhoneRules.isValid(phone, for: role) { return String(localized: "Въведи телефон.") }
             if sports.isEmpty { return String(localized: "Избери поне един спорт.") }
         }
         return nil

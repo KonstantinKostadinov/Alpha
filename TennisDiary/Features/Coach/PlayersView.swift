@@ -61,6 +61,7 @@ struct PlayersView: View {
             Monogram(request.name)
             VStack(alignment: .leading, spacing: 8) {
                 TwoLines(title: request.name, detail: request.sentText)
+                if !request.message.isEmpty { Text(request.message) }
                 AdaptiveStack(spacing: 8) {
                     Button("Приеми") { withAnimation { model.accept(request) } }.buttonStyle(ProminentStyle())
                     Button { withAnimation { model.decline(request) } } label: { Text("Откажи").foregroundStyle(Color.primary) }.buttonStyle(.bordered)

@@ -96,6 +96,26 @@ struct AccountTests {
         #expect(model.hint == nil)
     }
 
+    @Test func coachRegistersWithAPhone() {
+        let model = EmailAuthViewModel(mode: .register, role: .coach)
+        model.email = "georgi@example.com"
+        model.newPassword = "12345678"
+        model.confirmation = "12345678"
+        model.toggle(.tennis)
+        #expect(model.hint == "Въведи телефон.")
+        model.phone = "+359 00 000 0001"
+        #expect(model.hint == nil)
+    }
+
+    @Test func phoneIsOptionalOnlyForPlayers() {
+        #expect(PhoneRules.isValid(" ", for: .player))
+        #expect(!PhoneRules.isValid(" ", for: .coach))
+        for role in [Role.player, .coach] {
+            #expect(PhoneRules.isValid(" +359 (0)00 000-0001 ", for: role))
+            for phone in ["123456", "0000000000000000", "0888 abc 123", "+", "12+345678"] { #expect(!PhoneRules.isValid(phone, for: role)) }
+        }
+    }
+
     @Test func deletingNeedsTheRightPassword() async {
         let model = DeleteAccountViewModel(role: .player, email: "maria@example.com", delay: .zero)
         model.confirm()

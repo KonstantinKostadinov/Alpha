@@ -13,9 +13,9 @@ Source: the "Дизайн система" page of https://claude.ai/artifact/1i6
 | `AccentColor` (CourtBlue) | `#1C5AA3` | `#6AA6F0` | Buttons, selected tab, links, ticked advice, anything from a coach |
 | `OnAccent` | `#FFFFFF` | `#000000` | Text on an accent background |
 | `Clay` | `#B0441C` | `#F08A5D` | Anything from the player: solo sessions, ratings |
-| `Ball` | `#D6EF3F` | `#D6EF3F` | Highlight only, always as a background: next session, "no plan" or "waiting for a note" in the calendar, −50% |
+| `Ball` | `#D6EF3F` | `#D6EF3F` | Highlight only, always as a background: next session, advice due in 2 days, "no plan" or "waiting for a note" in the calendar, −50% |
 | `BallInk` | `#1D2608` | `#1D2608` | Text on `Ball` |
-| `Danger` | `#D70015` | `#FF6961` | Destructive text and buttons, errors. System red misses 4.5 : 1 on white |
+| `Danger` | `#D70015` | `#FF6961` | Destructive text and buttons, errors, advice due by tomorrow, a date that is blocked as a whole. System red misses 4.5 : 1 on white |
 | `SecondaryText` | `#6C6C70` | `#AEAEB2` | Secondary text. Use instead of `.secondary`, which misses 4.5 : 1 on small text |
 
 Status: `.green` for done. Never colour alone: add an icon or text.
@@ -66,6 +66,8 @@ SF Pro through text styles only, so Dynamic Type works. No fixed font sizes.
 | `Avatar` | Photo, or the `Monogram` when there is none |
 | `TrainingSummary`, `PlanRows` | Top and plan of a training, the same for player and coach |
 | `StatsRow`, `StatCard` | Numbers in cards, side by side or stacked |
+| `MonthGrid`, `DayCell` (`CalendarView.swift`) | Coach calendar. Ours, because no system month picker can colour a date. Dot: a training. Red: the whole day is blocked |
+| `PhoneSection`, `PhoneRow` | Phone field with who sees it, and a number that calls on tap |
 | `DayBadge` | Weekday over day number, in front of a row |
 | `sheetToolbar` | Close and confirm for every form sheet. `hasChanges` asks before throwing text away |
 | `padel` | Custom SF Symbol. Tennis is the system `tennisball.fill` |

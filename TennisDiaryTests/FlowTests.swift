@@ -80,6 +80,101 @@ struct BlockTests {
     }
 }
 
+struct BlockCancellationTests {
+    private let calendar = CalendarViewModel()
+
+    private func wholeDay(_ day: Int) -> EditBlockViewModel {
+        let model = EditBlockViewModel(day: SampleData.date(day), booked: calendar.bookedTrainings)
+        model.isAllDay = true
+        return model
+    }
+
+    @Test func blockCancelsOnlyWhenAsked() {
+        let model = wholeDay(10)
+        #expect(model.conflicts.map(\.id) == ["ivan", "maria", "nia"])
+        calendar.save(model.entry, cancelling: model.cancelledIDs)
+        #expect(calendar.entry("maria") != nil)
+
+        model.cancelsTrainings = true
+        calendar.save(model.entry, cancelling: model.cancelledIDs)
+        #expect(calendar.entries(on: SampleData.date(10)).map(\.id) == [model.entry.id, "court", "rest"])
+        #expect(calendar.entry("fri") != nil)
+    }
+
+    @Test func movingTheBlockChangesWhatItCancels() {
+        let model = wholeDay(10)
+        model.cancelsTrainings = true
+        model.start = SampleData.date(11)
+        #expect(model.cancelledIDs == ["fri"])
+        model.start = SampleData.date(13)
+        #expect(model.cancelledIDs.isEmpty)
+    }
+
+    /// "Now" is the 9th at 12:00.
+    @Test func startedAndPastTrainingsStay() {
+        let model = wholeDay(7)
+        model.end = SampleData.date(9)
+        #expect(model.conflicts.isEmpty)
+        let duringTheFirst = CalendarViewModel(now: SampleData.date(10, 16, 30))
+        #expect(!duringTheFirst.bookedTrainings.contains { $0.id == "ivan" })
+    }
+
+    @Test func blockTouchingATrainingDoesNotCoverIt() {
+        let model = EditBlockViewModel(day: SampleData.date(10), booked: calendar.bookedTrainings)
+        model.start = SampleData.date(10, 15)
+        #expect(model.end == SampleData.date(10, 16))
+        #expect(model.conflicts.isEmpty)
+    }
+
+    @Test func timeReadsForOneAndSeveralDays() throws {
+        #expect(try #require(calendar.entry("rest")).timeText == "Четвъртък, 10 декември · 12:30–14:00")
+        #expect(try #require(calendar.entry("holiday")).timeText == "Чт, 24 дек – сб, 26 дек")
+        #expect(wholeDay(10).entry.timeText == "Четвъртък, 10 декември · Цял ден")
+    }
+}
+
+struct CalendarDayTests {
+    private let calendar = CalendarViewModel()
+
+    @Test func dotsAreForTrainingsAndFollowThePlayer() {
+        #expect(calendar.hasTrainings(on: SampleData.date(10)))
+        #expect(!calendar.hasTrainings(on: SampleData.date(24)))
+        calendar.playerFilter = SampleData.nia
+        let days = (1...31).filter { calendar.hasTrainings(on: SampleData.date($0)) }
+        #expect(days == [10, 11, 15])
+    }
+
+    @Test func onlyWholeDaysAreBlocked() {
+        #expect(!calendar.isBlocked(SampleData.date(10)))
+        calendar.playerFilter = SampleData.nia
+        #expect((1...31).filter { calendar.isBlocked(SampleData.date($0)) } == [24, 25, 26])
+    }
+
+    @Test func monthStartsUnderItsWeekday() throws {
+        let days = calendar.monthDays(of: SampleData.date(15))
+        #expect(days.compactMap(\.self).count == 31)
+        let first = try #require(days.firstIndex { $0 != nil })
+        let weekday = Calendar.current.component(.weekday, from: SampleData.date(1))
+        #expect(first == (weekday - Calendar.current.firstWeekday + 7) % 7)
+    }
+}
+
+struct AdviceTests {
+    @Test(arguments: [(7, AdviceItem.Urgency.urgent), (9, .urgent), (10, .urgent), (11, .soon), (12, .later), (30, .later)])
+    func colourFollowsTheCalendarDay(day: Int, expected: AdviceItem.Urgency) {
+        // Late at night tomorrow is still tomorrow.
+        #expect(AdviceItem.urgency(due: SampleData.date(day, 0), now: SampleData.date(9, 23, 59)) == expected)
+        #expect(AdviceItem.urgency(due: SampleData.date(day, 23), now: SampleData.date(9, 0)) == expected)
+    }
+
+    @Test func openAdviceIsGroupedByDeadline() throws {
+        let model = AdviceViewModel()
+        #expect(model.openByDay.map { $0.items.map(\.id) } == [[1, 2, 3], [4], [7]])
+        model.toggle(try #require(model.openByDay[1].items.first))
+        #expect(model.openByDay.map { $0.items.map(\.id) } == [[1, 2, 3], [7]])
+    }
+}
+
 struct ResetPasswordTests {
     @Test func wrongCodeShowsAnErrorUntilItChanges() {
         let model = ResetPasswordViewModel(email: "maria@example.com")
@@ -104,7 +199,7 @@ struct NotificationTests {
         #expect(model.unread.count == 1)
         model.markAllRead()
         #expect(model.unread.isEmpty)
-        #expect(model.read.count == 5)
+        #expect(model.read.count == 6)
     }
 }
 

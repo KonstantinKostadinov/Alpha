@@ -54,6 +54,7 @@ struct PlayerProgressView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(.init())
             }
+            if !player.phone.isEmpty { Section { PhoneRow(phone: player.phone) } }
             if model.days.isEmpty {
                 ContentUnavailableView("Няма записи", systemImage: "line.3.horizontal.decrease", description: Text("Смени филтъра, за да видиш останалите."))
             }

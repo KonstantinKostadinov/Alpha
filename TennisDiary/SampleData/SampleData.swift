@@ -21,11 +21,11 @@ nonisolated enum SampleData {
     // MARK: People
 
     static let georgi = Coach(
-        id: "georgi", name: t("Георги Иванов"), email: "georgi@example.com", sports: [.tennis, .padel], club: t("ТК Академик"),
+        id: "georgi", name: t("Георги Иванов"), email: "georgi@example.com", phone: "+359 00 000 0001", sports: [.tennis, .padel], club: t("ТК Академик"),
         bio: t("Тренирам деца и възрастни от 12 години. След всяка тренировка получаваш бележка и съвети за следващата."),
         specialties: t("Сервис, бекхенд, начинаещи")
     )
-    static let elena = Coach(id: "elena", name: t("Елена Димитрова"), sports: [.padel], club: t("Падел клуб Изток"))
+    static let elena = Coach(id: "elena", name: t("Елена Димитрова"), phone: "+359 00 000 0002", sports: [.padel], club: t("Падел клуб Изток"))
     static let myCoaches = [georgi, elena]
 
     static let coachResults = [
@@ -40,7 +40,7 @@ nonisolated enum SampleData {
     ]
 
     static let maria = Player(
-        id: "maria", name: t("Мария Петрова"), email: "maria@example.com", sports: [.tennis, .padel],
+        id: "maria", name: t("Мария Петрова"), email: "maria@example.com", phone: "+359 00 000 0003", sports: [.tennis, .padel],
         lastSession: date(7), openAdviceCount: 3, lastSport: .tennis
     )
     static let ivan = Player(id: "ivan", name: t("Иван Колев"), sports: [.tennis], lastSession: date(9), openAdviceCount: 1, lastSport: .tennis)
@@ -52,7 +52,10 @@ nonisolated enum SampleData {
     ]
 
     static let joinRequests = [
-        JoinRequest(id: "kaloyan", name: t("Калоян Георгиев"), sentText: t("Заявка · преди 2 ч")),
+        JoinRequest(
+            id: "kaloyan", name: t("Калоян Георгиев"), sentText: t("Заявка · преди 2 ч"),
+            message: t("Играя от две години и искам да вдигна сервиса си преди турнира през март. Мога вечер след 18:00.")
+        ),
         JoinRequest(id: "simona", name: t("Симона Асенова"), sentText: t("Заявка · вчера")),
     ]
 
@@ -138,6 +141,7 @@ nonisolated enum SampleData {
         AdviceItem(id: 2, text: t("30 подхвърляния без удар — топката пада на една точка"), coachName: t("Георги Иванов"), due: date(10), trainingID: "last"),
         AdviceItem(id: 3, text: t("Гледай точката на контакт до края на бекхенда"), coachName: t("Георги Иванов"), due: date(10), trainingID: "last"),
         AdviceItem(id: 4, text: t("Стой странично, когато топката отскача от стъклото"), coachName: t("Елена Димитрова"), due: date(11)),
+        AdviceItem(id: 7, text: t("Снимай пет втори сервиса и ги прегледай преди тренировката"), coachName: t("Георги Иванов"), due: date(14)),
         AdviceItem(id: 5, text: t("10 минути воле до стена в почивните дни"), coachName: t("Елена Димитрова"), due: date(11), isDone: true),
         AdviceItem(id: 6, text: t("Разтягане на прасците след всяка тренировка"), coachName: t("Елена Димитрова"), due: date(11), isDone: true),
     ]
@@ -158,6 +162,7 @@ nonisolated enum SampleData {
         training("nia", 10, 19, 30, minutes: 60, player: nia, sport: .padel, focus: nil),
         training("fri", 11, 17, minutes: 60, player: nia, sport: .padel, focus: t("Игра на мрежата")),
         training("sat", 12, 10, player: maria, sport: .tennis, focus: t("Мач-тренировка")),
+        CalendarEntry(id: "holiday", start: date(24, 0), end: date(27, 0), kind: .block(Block(kind: .timeOff, note: t("Коледа")))),
         training("next-week", 15, 17, minutes: 60, player: nia, sport: .padel, focus: t("Игра на мрежата")),
     ]
 
@@ -179,6 +184,7 @@ nonisolated enum SampleData {
         AppNotification(id: 2, title: t("3 нови съвета"), text: t("Георги Иванов · до утре"), date: date(9, 9, 5), target: .advice),
         AppNotification(id: 3, title: t("Бележка след тренировката"), text: t("Георги Иванов: „Кикът вече скача по-високо и стабилно.“"), date: date(7, 19, 42), target: .training(lastTraining), isRead: true),
         AppNotification(id: 4, title: t("Нова тренировка"), text: t("Елена Димитрова · пт, 11 дек, 07:30"), date: date(6, 18, 10), target: .training(upcoming[0]), isRead: true),
+        AppNotification(id: 6, title: t("Тренировката на сб, 5 дек е отменена"), text: t("Елена Димитрова: „Спешен ангажимент, ще ти предложа нов час.“"), date: date(4, 16, 0), target: .coach(elena), isRead: true),
         AppNotification(id: 5, title: t("Елена Димитрова прие заявката ти"), text: t("Вече вижда тренировките и записите ти."), date: date(2, 12, 30), target: .coach(elena), isRead: true),
     ]
 

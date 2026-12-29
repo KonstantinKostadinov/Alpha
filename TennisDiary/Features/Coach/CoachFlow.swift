@@ -3,7 +3,7 @@ import SwiftUI
 @Observable
 final class CoachCoordinator {
     enum Tab: Hashable { case calendar, players, profile }
-    enum Route: Hashable { case training(CalendarEntry.ID), player(Player), publicProfile }
+    enum Route: Hashable { case training(CalendarEntry.ID), block(CalendarEntry.ID), player(Player), publicProfile }
     enum Sheet: Identifiable, Hashable {
         case training(player: Player?, entry: CalendarEntry?)
         case review(CalendarEntry)
@@ -62,9 +62,7 @@ struct CoachFlowView: View {
                 ) { calendar.save($0, for: entry.id) }
             }
         case .block(let entry):
-            EditBlockView(model: EditBlockViewModel(entry: entry, day: calendar.selectedDay), save: calendar.save) {
-                if let entry { calendar.delete(entry.id) }
-            }
+            EditBlockView(model: EditBlockViewModel(entry: entry, day: calendar.selectedDay, booked: calendar.bookedTrainings), save: calendar.save)
         case .invite: InviteView()
         case .sports:
             SportsSheet(
@@ -72,9 +70,10 @@ struct CoachFlowView: View {
                 footer: "Играчите те намират в търсенето по тези спортове."
             ) { profile.coach.sports = $0 }
         case .editAccount:
-            EditAccountView(name: profile.coach.name, email: profile.coach.email, photo: profile.photo) {
+            EditAccountView(role: .coach, name: profile.coach.name, email: profile.coach.email, phone: profile.coach.phone, photo: profile.photo) {
                 profile.coach.name = $0
-                profile.photo = $1
+                profile.coach.phone = $1
+                profile.photo = $2
             }
         case .editPublicProfile: EditPublicProfileView(coach: profile.coach) { profile.coach = $0 }
         case .deleteAccount: DeleteAccountView(model: DeleteAccountViewModel(role: .coach, email: profile.coach.email))
@@ -86,6 +85,7 @@ struct CoachFlowView: View {
             root().navigationDestination(for: CoachCoordinator.Route.self) { route in
                 switch route {
                 case .training(let id): CoachTrainingView(id: id)
+                case .block(let id): CoachBlockView(id: id)
                 case .player(let player): PlayerProgressView(player: player)
                 case .publicProfile:
                     CoachProfileView(coach: coordinator.profile.coach, photo: coordinator.profile.photo, edit: { coordinator.sheet = .editPublicProfile })

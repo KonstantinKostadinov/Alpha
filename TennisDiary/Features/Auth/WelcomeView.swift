@@ -118,12 +118,18 @@ struct LegalText: View {
     }
 }
 
-/// Asked after Apple or Google sign-in, which don't tell us the sport.
+/// Asked after Apple or Google sign-in, which don't tell us the sport or the coach's phone.
 struct SignupSportView: View {
     let role: Role
     @State private var sports: Set<Sport> = []
+    @State private var phone = ""
     @Environment(AppCoordinator.self) private var app
     @Environment(\.dismiss) private var dismiss
+
+    private var hint: LocalizedStringKey? {
+        if sports.isEmpty { return "Избери поне един спорт." }
+        return PhoneRules.isValid(phone, for: role) ? nil : "Въведи телефон."
+    }
 
     var body: some View {
         NavigationStack {
@@ -146,19 +152,20 @@ struct SignupSportView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
                 }
+                if role == .coach {
+                    PhoneSection(phone: $phone, role: .coach).listRowBackground(Rectangle().fill(.fill.tertiary))
+                }
                 Section {
                     Button("Напред") {
                         dismiss()
                         app.signIn(as: role, sports: sports)
                     }
                     .primaryAction()
-                    .disabled(sports.isEmpty)
+                    .disabled(hint != nil)
                     .listRowBackground(Color.clear)
                     .listRowInsets(.init())
                 } footer: {
-                    if sports.isEmpty {
-                        Text("Избери поне един спорт.").foregroundStyle(Color.primary).frame(maxWidth: .infinity)
-                    }
+                    if let hint { Text(hint).foregroundStyle(Color.primary).frame(maxWidth: .infinity) }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -166,7 +173,7 @@ struct SignupSportView: View {
                 ToolbarItem(placement: .cancellationAction) { Button(role: .close) { dismiss() } }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents(role == .coach ? [.large] : [.medium, .large])   // the phone needs room for the keyboard
     }
 }
 

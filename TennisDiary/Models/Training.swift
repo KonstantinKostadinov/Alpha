@@ -42,6 +42,15 @@ nonisolated struct AdviceItem: Identifiable, Hashable, Sendable {
     let due: Date
     var trainingID: String?
     var isDone = false
+
+    /// How close the deadline is, by calendar days.
+    enum Urgency: Sendable { case later, soon, urgent }
+
+    static func urgency(due: Date, now: Date) -> Urgency {
+        let calendar = Calendar.current
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: due)).day ?? 0
+        return days <= 1 ? .urgent : days == 2 ? .soon : .later
+    }
 }
 
 /// One event in a player's history, as the coach sees it.

@@ -331,6 +331,17 @@
         }
       }
     },
+    "Елена Димитрова: „Спешен ангажимент, ще ти предложа нов час.“" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elena Dimitrova: “Something urgent came up, I’ll suggest a new time.”"
+          }
+        }
+      }
+    },
     "Закъснявам с подготовката." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -452,6 +463,17 @@
         }
       }
     },
+    "Играя от две години и искам да вдигна сервиса си преди турнира през март. Мога вечер след 18:00." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I’ve played for two years and want a better serve before the tournament in March. I’m free after 6 PM."
+          }
+        }
+      }
+    },
     "Калина Тодорова" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -503,6 +525,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The kick jumps higher now. My toss drifts forward when I get tired."
+          }
+        }
+      }
+    },
+    "Коледа" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Christmas"
           }
         }
       }
@@ -870,6 +903,17 @@
         }
       }
     },
+    "Снимай пет втори сервиса и ги прегледай преди тренировката" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film five second serves and watch them before the session"
+          }
+        }
+      }
+    },
     "Собственик" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -987,6 +1031,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I have coached children and adults for 12 years. After every session you get a note and advice for the next one."
+          }
+        }
+      }
+    },
+    "Тренировката на сб, 5 дек е отменена" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your session on Sat, Dec 5 is cancelled"
           }
         }
       }

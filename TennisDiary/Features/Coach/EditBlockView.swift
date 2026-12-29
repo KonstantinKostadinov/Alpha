@@ -9,17 +9,22 @@ final class EditBlockViewModel {
     /// Moving the start keeps the length, as in the Calendar app.
     var start: Date { didSet { end = end.addingTimeInterval(start.timeIntervalSince(oldValue)) } }
     var end: Date
+    var cancelsTrainings = false
+    var message = ""
+    private let booked: [CalendarEntry]
     private let id: String
     private let calendar = Calendar.current
 
-    init(entry: CalendarEntry? = nil, day: Date = SampleData.now) {
+    /// - Parameter booked: future trainings, which the block may cover.
+    init(entry: CalendarEntry? = nil, day: Date = SampleData.now, booked: [CalendarEntry] = []) {
         isNew = entry == nil
+        self.booked = booked
         id = entry?.id ?? UUID().uuidString
         let calendar = Calendar.current
         let noon = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
         start = entry?.start ?? noon
         end = entry?.end ?? noon.addingTimeInterval(60 * 60)
-        isAllDay = entry.map { calendar.startOfDay(for: $0.start) == $0.start && calendar.startOfDay(for: $0.end) == $0.end } ?? false
+        isAllDay = entry?.isAllDay ?? false
         if case .block(let block) = entry?.kind {
             kind = block.kind
             note = block.note
@@ -41,14 +46,21 @@ final class EditBlockViewModel {
             id: id, start: calendar.startOfDay(for: start), end: calendar.date(byAdding: .day, value: 1, to: lastDay) ?? lastDay, kind: block
         )
     }
+
+    /// Booked trainings in the time of the block.
+    var conflicts: [CalendarEntry] {
+        guard isValid else { return [] }
+        let block = entry
+        return booked.filter { $0.start < block.end && $0.end > block.start }.sorted { $0.start < $1.start }
+    }
+
+    var cancelledIDs: [CalendarEntry.ID] { cancelsTrainings ? conflicts.map(\.id) : [] }
 }
 
 struct EditBlockView: View {
     @State var model: EditBlockViewModel
-    let save: (CalendarEntry) -> Void
-    let delete: () -> Void
-    @State private var asksToDelete = false
-    @Environment(\.dismiss) private var dismiss
+    /// The block and the trainings to cancel.
+    let save: (CalendarEntry, [CalendarEntry.ID]) -> Void
 
     var body: some View {
         let components: DatePickerComponents = model.isAllDay ? .date : [.date, .hourAndMinute]
@@ -67,24 +79,32 @@ struct EditBlockView: View {
                 } footer: {
                     if !model.isValid { ErrorLine(text: "Краят трябва да е след началото.") }
                 }
-                if !model.isNew {
-                    Section {
-                        Button { asksToDelete = true } label: { Text("Изтрий блока").foregroundStyle(.danger) }
-                            .alert("Да изтрием блока?", isPresented: $asksToDelete) {
-                                Button("Изтрий блока", role: .destructive) {
-                                    delete()
-                                    dismiss()
-                                }
-                                Button("Отказ", role: .cancel) { }
-                            }
-                    }
-                }
+                if !model.conflicts.isEmpty { conflicts }
             }
             .navigationTitle(model.isNew ? "Нов блок" : "Редакция на блок")
             .navigationBarTitleDisplayMode(.inline)
-            .sheetToolbar(confirm: "Запази", isDisabled: !model.isValid) { save(model.entry) }
+            .sheetToolbar(confirm: "Запази", isDisabled: !model.isValid, hasChanges: !model.message.isEmpty) { save(model.entry, model.cancelledIDs) }
+        }
+    }
+
+    @ViewBuilder private var conflicts: some View {
+        Section {
+            ForEach(model.conflicts) { training in
+                TwoLines(title: training.title, detail: training.timeText).accessibilityElement(children: .combine)
+            }
+            Toggle("Отмени тренировките", isOn: $model.cancelsTrainings.animation()).tint(.green)
+        } header: { SectionHeader("Тренировки в това време") } footer: {
+            SectionFooter(model.cancelsTrainings
+                          ? "Играчите ще получат известие. Тренировките не се връщат, ако изтриеш блока."
+                          : "Засега остават в календара.")
+        }
+        if model.cancelsTrainings {
+            Section {
+                // shortcut: the message is dropped, send it with the cancellation when the API exists
+                TextField("Например: спешен ангажимент, ще ти предложа нов час", text: $model.message, axis: .vertical).lineLimit(3...)
+            } header: { SectionHeader("Съобщение до играчите") } footer: { SectionFooter("По желание. Всеки играч го вижда в известието си.") }
         }
     }
 }
 
-#Preview { EditBlockView(model: .init()) { _ in } delete: { } }
+#Preview { EditBlockView(model: .init(day: SampleData.date(10, 18), booked: SampleData.calendar.filter { $0.training != nil })) { _, _ in } }

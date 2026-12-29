@@ -4,8 +4,12 @@ struct CoachProfileView: View {
     let coach: Coach
     /// nil when there is nothing to request: an own coach, or a coach looking at their own profile.
     var isRequested: Binding<Bool>?
+    /// Opens the request with its message.
+    var request: () -> Void = { }
     var enterCode: (() -> Void)?
     var photo: Data?
+    /// Only for the coach's own players.
+    var showsPhone = false
     /// Only on the coach's own profile.
     var edit: (() -> Void)?
 
@@ -25,6 +29,7 @@ struct CoachProfileView: View {
             Section {
                 LabeledContent("Клуб", value: coach.club)
                 LabeledContent("Град", value: coach.city)
+                if showsPhone && !coach.phone.isEmpty { PhoneRow(phone: coach.phone) }
             } header: { SectionHeader("Информация") }
             if !coach.specialties.isEmpty {
                 Section { Text(coach.specialties) } header: { SectionHeader("Специализации") }
@@ -47,12 +52,12 @@ struct CoachProfileView: View {
             Button("Заявката е изпратена", systemImage: "clock") { }.secondaryAction().disabled(true)
             Button("Отмени заявката") { isRequested.wrappedValue = false }.buttonStyle(.borderless).frame(minHeight: 44)
         } else {
-            Button("Изпрати заявка") { isRequested.wrappedValue = true }.primaryAction()
+            Button("Изпрати заявка", action: request).primaryAction()
         }
     }
 }
 
 #Preview {
     @Previewable @State var requested = false
-    NavigationStack { CoachProfileView(coach: SampleData.coachResults[0], isRequested: $requested) { } }
+    NavigationStack { CoachProfileView(coach: SampleData.coachResults[0], isRequested: $requested, request: { requested = true }) }
 }

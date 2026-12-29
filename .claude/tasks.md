@@ -40,6 +40,15 @@ Designed in the app, steps in `docs/flows.md`.
 - [x] **4.7** Language menu, terms and privacy pages (headings only)
 - [x] **4.8** Player's diary: own tab, numbers for 30 days, filters, sessions by month, edit and delete solo sessions
 
+### Design feedback, December 2026
+
+- [x] **4.13** Solo session: who can see it is a checkmark row under the length
+- [x] **4.14** Advice split by deadline, yellow for 2 days, red until tomorrow
+- [x] **4.15** Phone for coaches (required) and players (optional), only for connected people
+- [x] **4.16** Calendar: own month grid with dots for trainings and red blocked days
+- [x] **4.17** Message with a request to a coach
+- [x] **4.18** Block with its own screen, swipe to delete, cancelling the trainings it covers with a message
+
 ### Decisions and texts still needed
 
 - [ ] **4.9** What happens to a coach's notes and advice when their account is deleted

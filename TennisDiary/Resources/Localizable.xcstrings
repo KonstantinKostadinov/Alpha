@@ -509,6 +509,36 @@
         }
       }
     },
+    "Блокиран ден" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked day"
+          }
+        }
+      }
+    },
+    "Блокиран ден, има тренировки" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked day, has sessions"
+          }
+        }
+      }
+    },
+    "Блокът е изтрит" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block deleted"
+          }
+        }
+      }
+    },
     "Броят е на неизпълнените съвети от всички треньори." : {
       "localizations" : {
         "en" : {
@@ -575,6 +605,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See the full plan"
+          }
+        }
+      }
+    },
+    "Виждат го само твоите треньори." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only your coaches can see it."
           }
         }
       }
@@ -755,6 +795,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter your password."
+          }
+        }
+      }
+    },
+    "Въведи телефон." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a phone number."
           }
         }
       }
@@ -969,16 +1019,6 @@
         }
       }
     },
-    "Ден" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Day"
-          }
-        }
-      }
-    },
     "Дневник" : {
       "localizations" : {
         "en" : {
@@ -1015,6 +1055,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "by %@"
+          }
+        }
+      }
+    },
+    "До %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due %@"
           }
         }
       }
@@ -1139,12 +1189,12 @@
         }
       }
     },
-    "Жълто — чака план или бележка. Сиво — твоите блокове, виждаш ги само ти." : {
+    "Жълто — чака план или бележка. Сиво — твоите блокове, виждаш ги само ти. Червена дата — целият ден е блокиран." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yellow: needs a plan or a note. Grey: your blocks, only you can see them."
+            "value" : "Yellow: needs a plan or a note. Grey: your blocks, only you can see them. Red date: the whole day is blocked."
           }
         }
       }
@@ -1185,6 +1235,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Title, text and button from the advertiser."
+          }
+        }
+      }
+    },
+    "Задължителен за треньори. Виждат го само твоите играчи." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required for coaches. Only your players can see it."
           }
         }
       }
@@ -1235,6 +1295,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Log a session"
+          }
+        }
+      }
+    },
+    "Засега остават в календара." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They stay in the calendar for now."
+          }
+        }
+      }
+    },
+    "Заявка" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request"
           }
         }
       }
@@ -1305,6 +1385,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Players search for you by name, club and city."
+          }
+        }
+      }
+    },
+    "Играчите ще получат известие. Тренировките не се връщат, ако изтриеш блока." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The players will be notified. The sessions don’t come back if you delete the block."
           }
         }
       }
@@ -1539,12 +1629,12 @@
         }
       }
     },
-    "Има записи" : {
+    "Има тренировки" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Has entries"
+            "value" : "Has sessions"
           }
         }
       }
@@ -1859,16 +1949,6 @@
         }
       }
     },
-    "Кой вижда записа" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Who can see this"
-          }
-        }
-      }
-    },
     "Кой ги вижда" : {
       "localizations" : {
         "en" : {
@@ -1935,16 +2015,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The end must be after the start."
-          }
-        }
-      }
-    },
-    "Лична" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private"
           }
         }
       }
@@ -2129,6 +2199,16 @@
         }
       }
     },
+    "Например: играя от година и искам да подобря сервиса си" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: I’ve played for a year and want to improve my serve"
+          }
+        }
+      }
+    },
     "Например: сервис и подхвърляне" : {
       "localizations" : {
         "en" : {
@@ -2145,6 +2225,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "For example: serve, doubles, beginners"
+          }
+        }
+      }
+    },
+    "Например: спешен ангажимент, ще ти предложа нов час" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: something urgent came up, I’ll suggest a new time"
           }
         }
       }
@@ -2205,16 +2295,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "open advice"
-          }
-        }
-      }
-    },
-    "Неизпълнени" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open"
           }
         }
       }
@@ -2309,6 +2389,16 @@
         }
       }
     },
+    "Номерът трябва да е от 7 до 15 цифри." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number must have 7 to 15 digits."
+          }
+        }
+      }
+    },
     "Няма записи" : {
       "localizations" : {
         "en" : {
@@ -2349,12 +2439,32 @@
         }
       }
     },
+    "Няма тренировки" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sessions"
+          }
+        }
+      }
+    },
     "Няма тренировки и блокове за този ден." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No sessions or blocks on this day."
+          }
+        }
+      }
+    },
+    "Обажда се" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calls the number"
           }
         }
       }
@@ -2425,6 +2535,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel session"
+          }
+        }
+      }
+    },
+    "Отмени тренировките" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel the sessions"
           }
         }
       }
@@ -2565,6 +2685,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Swipe left to remove a member. If the subscription ends, ads return for everyone. Members with their own subscription need to cancel it themselves."
+          }
+        }
+      }
+    },
+    "По желание" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "По желание. Всеки играч го вижда в известието си." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Each player sees it in their notification."
+          }
+        }
+      }
+    },
+    "По желание. Помага на треньора да реши дали да приеме заявката." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Helps the coach decide whether to accept."
           }
         }
       }
@@ -2739,6 +2889,16 @@
         }
       }
     },
+    "Предишен месец" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous month"
+          }
+        }
+      }
+    },
     "Предстоящи" : {
       "localizations" : {
         "en" : {
@@ -2889,6 +3049,16 @@
         }
       }
     },
+    "Просрочени · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overdue · %@"
+          }
+        }
+      }
+    },
     "Профил" : {
       "localizations" : {
         "en" : {
@@ -2945,6 +3115,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit note"
+          }
+        }
+      }
+    },
+    "Редактирай блока" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit block"
           }
         }
       }
@@ -3129,16 +3309,6 @@
         }
       }
     },
-    "Свободен" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free"
-          }
-        }
-      }
-    },
     "Свободен ден" : {
       "localizations" : {
         "en" : {
@@ -3199,6 +3369,16 @@
         }
       }
     },
+    "Следващ месец" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next month"
+          }
+        }
+      }
+    },
     "Следваща тренировка" : {
       "localizations" : {
         "en" : {
@@ -3249,12 +3429,12 @@
         }
       }
     },
-    "Споделена" : {
+    "Споделена с треньорите" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared"
+            "value" : "Shared with coaches"
           }
         }
       }
@@ -3409,6 +3589,26 @@
         }
       }
     },
+    "Съобщение до играчите" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message to the players"
+          }
+        }
+      }
+    },
+    "Съобщение до треньора" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message to the coach"
+          }
+        }
+      }
+    },
     "Твоите права" : {
       "localizations" : {
         "en" : {
@@ -3435,6 +3635,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your note"
+          }
+        }
+      }
+    },
+    "Телефон" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone"
+          }
+        }
+      }
+    },
+    "Телефонен номер" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone number"
           }
         }
       }
@@ -3535,6 +3755,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sessions"
+          }
+        }
+      }
+    },
+    "Тренировки в това време" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessions at this time"
           }
         }
       }
@@ -3795,6 +4025,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filter by coach"
+          }
+        }
+      }
+    },
+    "Филтърът скрива блоковете ти." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The filter hides your blocks."
           }
         }
       }
