@@ -48,6 +48,7 @@ Designed in the app, steps in `docs/flows.md`.
 - [x] **4.16** Calendar: own month grid with dots for trainings and red blocked days
 - [x] **4.17** Message with a request to a coach
 - [x] **4.18** Block with its own screen, swipe to delete, cancelling the trainings it covers with a message
+- [x] **4.19** Name at email sign-up, city at every sign-up (coach: required, player: optional)
 
 ### Decisions and texts still needed
 

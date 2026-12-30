@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct EmailAuthView: View {
-    private enum Field { case email, password, confirmation }
+    private enum Field { case name, email, password, confirmation }
 
     @State var model: EmailAuthViewModel
     @FocusState private var focus: Field?
@@ -44,6 +44,15 @@ struct EmailAuthView: View {
 
     @ViewBuilder private var register: some View {
         Section {
+            HStack(spacing: 12) {
+                Image(systemName: "person").foregroundStyle(.secondaryText).frame(minWidth: 24).accessibilityHidden(true)
+                TextField("Име и фамилия", text: $model.name)
+                    .textContentType(.name)
+                    .textInputAutocapitalization(.words)
+                    .focused($focus, equals: .name)
+                    .submitLabel(.next)
+                    .onSubmit { focus = .email }
+            }
             emailField(contentType: .emailAddress)
             PasswordField("Парола", text: $model.newPassword, contentType: .newPassword)
                 .focused($focus, equals: .password)
@@ -61,6 +70,7 @@ struct EmailAuthView: View {
             }
         }
 
+        CitySection(city: $model.city, role: model.role)
         if model.role == .coach { PhoneSection(phone: $model.phone, role: .coach) }
 
         Section {
@@ -92,7 +102,7 @@ struct EmailAuthView: View {
         if model.mode == .login {
             app.signIn(as: model.role)
         } else {
-            app.signIn(as: model.role, sports: model.sports)
+            app.signIn(as: model.role, sports: model.sports, new: model.newAccount)
         }
     }
 }

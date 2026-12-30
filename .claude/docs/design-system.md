@@ -68,6 +68,7 @@ SF Pro through text styles only, so Dynamic Type works. No fixed font sizes.
 | `StatsRow`, `StatCard` | Numbers in cards, side by side or stacked |
 | `MonthGrid`, `DayCell` (`CalendarView.swift`) | Coach calendar. Ours, because no system month picker can colour a date. Dot: a training. Red: the whole day is blocked |
 | `PhoneSection`, `PhoneRow` | Phone field with who sees it, and a number that calls on tap |
+| `CitySection` | City field with what it is for, at sign-up and in the player's profile |
 | `DayBadge` | Weekday over day number, in front of a row |
 | `sheetToolbar` | Close and confirm for every form sheet. `hasChanges` asks before throwing text away |
 | `padel` | Custom SF Symbol. Tennis is the system `tennisball.fill` |

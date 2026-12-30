@@ -12,9 +12,10 @@ final class FindCoachesViewModel {
     let available: [Token]
     private let coaches: [Coach]
 
-    init(sports: [Sport], city: String = SampleData.city, coaches: [Coach] = SampleData.coachResults) {
-        tokens = [.city(city)] + sports.map(Token.sport)
-        available = [.city(city)] + Sport.allCases.map(Token.sport)
+    init(sports: [Sport], city: String, coaches: [Coach] = SampleData.coachResults) {
+        let cities: [Token] = city.isEmpty ? [] : [.city(city)]
+        tokens = cities + sports.map(Token.sport)
+        available = cities + Sport.allCases.map(Token.sport)
         self.coaches = coaches
     }
 
@@ -22,7 +23,7 @@ final class FindCoachesViewModel {
         let cities = tokens.compactMap { if case .city(let city) = $0 { city } else { nil } }
         let sports = tokens.compactMap { if case .sport(let sport) = $0 { sport } else { nil } }
         return coaches.filter { coach in
-            (cities.isEmpty || cities.contains(coach.city))
+            (cities.isEmpty || cities.contains { $0.localizedCaseInsensitiveCompare(coach.city) == .orderedSame })
                 && (sports.isEmpty || sports.contains(where: coach.sports.contains))
                 && (query.isEmpty || coach.name.localizedStandardContains(query) || coach.club.localizedStandardContains(query))
         }
@@ -37,8 +38,8 @@ struct FindCoachesView: View {
     @State private var model: FindCoachesViewModel
     @Environment(PlayerCoordinator.self) private var coordinator
 
-    init(sports: [Sport]) {
-        _model = State(initialValue: FindCoachesViewModel(sports: sports))
+    init(sports: [Sport], city: String) {
+        _model = State(initialValue: FindCoachesViewModel(sports: sports, city: city))
     }
 
     var body: some View {

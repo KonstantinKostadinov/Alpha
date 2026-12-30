@@ -26,8 +26,8 @@ final class PlayerCoordinator {
     let diary = DiaryViewModel()
     let profile: PlayerProfileViewModel
 
-    init(sports: [Sport]) {
-        profile = PlayerProfileViewModel(sports: sports)
+    init(sports: [Sport], player: Player = SampleData.maria) {
+        profile = PlayerProfileViewModel(sports: sports, player: player)
     }
 
     func open(_ target: AppNotification.Target) {
@@ -55,7 +55,11 @@ struct PlayerFlowView: View {
             }
             .badge(coordinator.advice.openCount)
             Tab("Треньори", systemImage: "person.2.fill", value: .coaches) {
-                stack($coordinator.coachesPath) { FindCoachesView(sports: coordinator.profile.player.sports) }
+                let player = coordinator.profile.player
+                stack($coordinator.coachesPath) {
+                    // A new city or sport in the profile starts the search again with it.
+                    FindCoachesView(sports: player.sports, city: player.city).id([player.city] + player.sports.map(\.rawValue))
+                }
             }
             Tab("Профил", systemImage: "person.crop.circle.fill", value: .profile) {
                 stack($coordinator.profilePath) { PlayerProfileView(model: coordinator.profile) }
@@ -87,11 +91,13 @@ struct PlayerFlowView: View {
                 case .editAccount:
                     let profile = coordinator.profile
                     EditAccountView(
-                        role: .player, name: profile.player.name, email: profile.player.email, phone: profile.player.phone, photo: profile.photo
+                        role: .player, name: profile.player.name, email: profile.player.email, phone: profile.player.phone, city: profile.player.city,
+                        photo: profile.photo
                     ) {
                         profile.player.name = $0
                         profile.player.phone = $1
-                        profile.photo = $2
+                        profile.player.city = $2
+                        profile.photo = $3
                     }
                 case .deleteAccount: DeleteAccountView(model: DeleteAccountViewModel(role: .player, email: coordinator.profile.player.email))
                 }

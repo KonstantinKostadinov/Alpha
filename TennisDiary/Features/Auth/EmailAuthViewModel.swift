@@ -7,10 +7,13 @@ final class EmailAuthViewModel {
 
     var mode: Mode
     let role: Role
+    var name = ""
     var email = ""
     var password = ""
     var newPassword = ""
     var confirmation = ""
+    /// Required only for coaches.
+    var city = ""
     /// Asked only from coaches. Players can add it later in the profile.
     var phone = ""
     private(set) var sports: Set<Sport> = []
@@ -24,6 +27,14 @@ final class EmailAuthViewModel {
 
     var passwordsDiffer: Bool { !confirmation.isEmpty && newPassword != confirmation }
 
+    /// Without the spaces that the keyboard adds after a suggestion.
+    var newAccount: NewAccount {
+        NewAccount(
+            name: name.trimmingCharacters(in: .whitespaces), email: email.trimmingCharacters(in: .whitespaces),
+            city: city.trimmingCharacters(in: .whitespaces), phone: phone.trimmingCharacters(in: .whitespaces)
+        )
+    }
+
     /// What is still missing, or nil when the form can be sent.
     var hint: String? {
         switch mode {
@@ -31,8 +42,10 @@ final class EmailAuthViewModel {
             if !email.isValidEmail { return String(localized: "Въведи имейл и парола.") }
             if password.isEmpty { return String(localized: "Въведи паролата.") }
         case .register:
+            if newAccount.name?.isEmpty != false { return String(localized: "Въведи име и фамилия.") }
             if !email.isValidEmail { return String(localized: "Въведи имейл.") }
             if let hint = PasswordRules.hint(newPassword, confirmation: confirmation) { return hint }
+            if role == .coach && newAccount.city.isEmpty { return String(localized: "Въведи град.") }
             if !PhoneRules.isValid(phone, for: role) { return String(localized: "Въведи телефон.") }
             if sports.isEmpty { return String(localized: "Избери поне един спорт.") }
         }

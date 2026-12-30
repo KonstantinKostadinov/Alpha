@@ -3,30 +3,37 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Photo, name and phone, for both roles. The system photo picker needs no permission.
+/// Photo, name and phone, for both roles. Players also have their city here, coaches in the public profile. The system photo picker needs no permission.
 struct EditAccountView: View {
     let role: Role
     let email: String
-    let save: (String, String, Data?) -> Void
+    /// Name, phone, city and photo.
+    let save: (String, String, String, Data?) -> Void
     @State private var name: String
     @State private var phone: String
+    @State private var city: String
     @State private var photo: Data?
     @State private var pickedItem: PhotosPickerItem?
     @State private var photoFailed = false
-    private let original: (name: String, phone: String, photo: Data?)
+    private let original: (name: String, phone: String, city: String, photo: Data?)
 
-    init(role: Role, name: String, email: String, phone: String, photo: Data?, save: @escaping (String, String, Data?) -> Void) {
+    init(
+        role: Role, name: String, email: String, phone: String, city: String = "", photo: Data?,
+        save: @escaping (String, String, String, Data?) -> Void
+    ) {
         self.role = role
         self.email = email
         self.save = save
-        original = (name, phone, photo)
+        original = (name, phone, city, photo)
         _name = State(initialValue: name)
         _phone = State(initialValue: phone)
+        _city = State(initialValue: city)
         _photo = State(initialValue: photo)
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
     private var trimmedPhone: String { phone.trimmingCharacters(in: .whitespaces) }
+    private var trimmedCity: String { city.trimmingCharacters(in: .whitespaces) }
 
     var body: some View {
         NavigationStack {
@@ -51,6 +58,7 @@ struct EditAccountView: View {
                 Section {
                     TextField("Име и фамилия", text: $name).textContentType(.name).textInputAutocapitalization(.words).submitLabel(.done)
                 } header: { SectionHeader("Име") }
+                if role == .player { CitySection(city: $city, role: role) }
                 PhoneSection(phone: $phone, role: role)
                 Section { LabeledContent("Имейл", value: email) } footer: {
                     SectionFooter("Имейлът е за вход и не се сменя оттук.")
@@ -60,8 +68,8 @@ struct EditAccountView: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheetToolbar(
                 confirm: "Запази", isDisabled: trimmedName.isEmpty || !PhoneRules.isValid(phone, for: role),
-                hasChanges: (trimmedName, trimmedPhone, photo) != original
-            ) { save(trimmedName, trimmedPhone, photo) }
+                hasChanges: (trimmedName, trimmedPhone, trimmedCity, photo) != original
+            ) { save(trimmedName, trimmedPhone, trimmedCity, photo) }
         }
         .task(id: pickedItem) {
             guard let pickedItem else { return }
@@ -92,4 +100,4 @@ nonisolated enum PhotoResizer {
     }
 }
 
-#Preview { EditAccountView(role: .player, name: "Мария Петрова", email: "maria@example.com", phone: "", photo: nil) { _, _, _ in } }
+#Preview { EditAccountView(role: .player, name: "Мария Петрова", email: "maria@example.com", phone: "", photo: nil) { _, _, _, _ in } }

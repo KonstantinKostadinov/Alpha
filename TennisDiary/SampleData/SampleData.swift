@@ -40,7 +40,7 @@ nonisolated enum SampleData {
     ]
 
     static let maria = Player(
-        id: "maria", name: t("Мария Петрова"), email: "maria@example.com", phone: "+359 00 000 0003", sports: [.tennis, .padel],
+        id: "maria", name: t("Мария Петрова"), email: "maria@example.com", phone: "+359 00 000 0003", city: city, sports: [.tennis, .padel],
         lastSession: date(7), openAdviceCount: 3, lastSport: .tennis
     )
     static let ivan = Player(id: "ivan", name: t("Иван Колев"), sports: [.tennis], lastSession: date(9), openAdviceCount: 1, lastSport: .tennis)

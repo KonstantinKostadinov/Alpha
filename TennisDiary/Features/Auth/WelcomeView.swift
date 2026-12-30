@@ -118,16 +118,22 @@ struct LegalText: View {
     }
 }
 
-/// Asked after Apple or Google sign-in, which don't tell us the sport or the coach's phone.
+/// Asked after Apple or Google sign-in, which don't tell us the sport, the city or the coach's phone.
 struct SignupSportView: View {
     let role: Role
     @State private var sports: Set<Sport> = []
+    @State private var city = ""
     @State private var phone = ""
     @Environment(AppCoordinator.self) private var app
     @Environment(\.dismiss) private var dismiss
 
+    private var account: NewAccount {
+        NewAccount(city: city.trimmingCharacters(in: .whitespaces), phone: phone.trimmingCharacters(in: .whitespaces))
+    }
+
     private var hint: LocalizedStringKey? {
         if sports.isEmpty { return "Избери поне един спорт." }
+        if role == .coach && account.city.isEmpty { return "Въведи град." }
         return PhoneRules.isValid(phone, for: role) ? nil : "Въведи телефон."
     }
 
@@ -152,13 +158,14 @@ struct SignupSportView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.bottom, 8)
                 }
+                CitySection(city: $city, role: role).listRowBackground(Rectangle().fill(.fill.tertiary))
                 if role == .coach {
                     PhoneSection(phone: $phone, role: .coach).listRowBackground(Rectangle().fill(.fill.tertiary))
                 }
                 Section {
                     Button("Напред") {
                         dismiss()
-                        app.signIn(as: role, sports: sports)
+                        app.signIn(as: role, sports: sports, new: account)
                     }
                     .primaryAction()
                     .disabled(hint != nil)
@@ -173,7 +180,7 @@ struct SignupSportView: View {
                 ToolbarItem(placement: .cancellationAction) { Button(role: .close) { dismiss() } }
             }
         }
-        .presentationDetents(role == .coach ? [.large] : [.medium, .large])   // the phone needs room for the keyboard
+        .presentationDetents([.large])   // the fields need room for the keyboard
     }
 }
 

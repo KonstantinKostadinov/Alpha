@@ -25,6 +25,8 @@ nonisolated struct Player: Identifiable, Hashable, Sendable {
     var email = ""
     /// Empty when not given. Only the player's own coaches see it.
     var phone = ""
+    /// Empty when not given. Preselected when looking for a coach.
+    var city = ""
     var sports: [Sport]
     var lastSession: Date?
     var openAdviceCount = 0
@@ -32,6 +34,15 @@ nonisolated struct Player: Identifiable, Hashable, Sendable {
     var lastSport: Sport?
 
     var firstName: String { name.components(separatedBy: " ").first ?? name }
+}
+
+/// What a person types at sign-up.
+nonisolated struct NewAccount: Hashable, Sendable {
+    /// nil after Apple or Google sign-in, which already know the name and the email.
+    var name: String?
+    var email: String?
+    var city: String
+    var phone: String
 }
 
 nonisolated struct JoinRequest: Identifiable, Hashable, Sendable {

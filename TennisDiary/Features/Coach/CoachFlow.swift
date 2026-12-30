@@ -22,8 +22,8 @@ final class CoachCoordinator {
     let calendar = CalendarViewModel()
     let profile: CoachAccountViewModel
 
-    init(sports: [Sport]) {
-        profile = CoachAccountViewModel(sports: sports)
+    init(sports: [Sport], coach: Coach = SampleData.georgi) {
+        profile = CoachAccountViewModel(sports: sports, coach: coach)
     }
 }
 
@@ -73,7 +73,7 @@ struct CoachFlowView: View {
             EditAccountView(role: .coach, name: profile.coach.name, email: profile.coach.email, phone: profile.coach.phone, photo: profile.photo) {
                 profile.coach.name = $0
                 profile.coach.phone = $1
-                profile.photo = $2
+                profile.photo = $3
             }
         case .editPublicProfile: EditPublicProfileView(coach: profile.coach) { profile.coach = $0 }
         case .deleteAccount: DeleteAccountView(model: DeleteAccountViewModel(role: .coach, email: profile.coach.email))

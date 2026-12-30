@@ -82,6 +82,9 @@ struct SportsTests {
 struct AccountTests {
     @Test func registrationNamesTheNextMissingThing() {
         let model = EmailAuthViewModel(mode: .register, role: .player)
+        model.name = " "
+        #expect(model.hint == "Въведи име и фамилия.")
+        model.name = "Мария Петрова"
         model.email = "maria@example"
         #expect(model.hint == "Въведи имейл.")
         model.email = "maria@example.com"
@@ -96,15 +99,39 @@ struct AccountTests {
         #expect(model.hint == nil)
     }
 
-    @Test func coachRegistersWithAPhone() {
+    @Test func coachRegistersWithACityAndAPhone() {
         let model = EmailAuthViewModel(mode: .register, role: .coach)
+        model.name = "Георги Иванов"
         model.email = "georgi@example.com"
         model.newPassword = "12345678"
         model.confirmation = "12345678"
         model.toggle(.tennis)
+        model.city = " "
+        #expect(model.hint == "Въведи град.")
+        model.city = "Пловдив"
         #expect(model.hint == "Въведи телефон.")
         model.phone = "+359 00 000 0001"
         #expect(model.hint == nil)
+    }
+
+    @Test func newAccountShowsWhatWasTyped() throws {
+        let app = AppCoordinator()
+        let model = EmailAuthViewModel(mode: .register, role: .coach)
+        (model.name, model.email, model.city, model.phone) = ("Петър Илиев ", "petar@example.com", "Варна ", "0000000")
+        app.signIn(as: .coach, sports: [.padel], new: model.newAccount)
+        guard case .coach(let coordinator) = app.flow else { Issue.record("not a coach"); return }
+        let coach = coordinator.profile.coach
+        #expect([coach.name, coach.email, coach.city, coach.phone] == ["Петър Илиев", "petar@example.com", "Варна", "0000000"])
+        #expect(coach.sports == [.padel])
+    }
+
+    @Test func appleAndGoogleKeepTheirNameAndEmail() throws {
+        let app = AppCoordinator()
+        app.signIn(as: .player, new: NewAccount(city: "", phone: ""))
+        guard case .player(let coordinator) = app.flow else { Issue.record("not a player"); return }
+        let player = coordinator.profile.player
+        #expect([player.name, player.email] == [SampleData.maria.name, SampleData.maria.email])
+        #expect(player.city.isEmpty)
     }
 
     @Test func phoneIsOptionalOnlyForPlayers() {
@@ -131,13 +158,20 @@ struct AccountTests {
 
 struct ListTests {
     @Test func coachSearchCombinesCitySportAndText() {
-        let model = FindCoachesViewModel(sports: [.padel])
+        let model = FindCoachesViewModel(sports: [.padel], city: "софия")
         #expect(model.results.map(\.id) == ["nikolay", "martin"])
         model.query = "изток"
         #expect(model.results.map(\.id) == ["martin"])
         model.query = ""
         model.toggle(.sport(.padel))
         #expect(model.results.count == 4)
+    }
+
+    @Test func playersCityFiltersOnlyWhenGiven() {
+        #expect(FindCoachesViewModel(sports: Sport.allCases, city: "Варна").results.isEmpty)
+        let model = FindCoachesViewModel(sports: Sport.allCases, city: "")
+        #expect(model.results.count == 4)
+        #expect(model.available == [.sport(.tennis), .sport(.padel)])
     }
 
     @Test func coachWithoutAClubShowsTheCity() {

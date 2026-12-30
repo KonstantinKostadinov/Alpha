@@ -749,6 +749,26 @@
         }
       }
     },
+    "Въведи град." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your city."
+          }
+        }
+      }
+    },
+    "Въведи име и фамилия." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your first and last name."
+          }
+        }
+      }
+    },
     "Въведи имейл и парола." : {
       "localizations" : {
         "en" : {
@@ -1395,6 +1415,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The players will be notified. The sessions don’t come back if you delete the block."
+          }
+        }
+      }
+    },
+    "Играчите ще те намират в търсенето по него." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Players will find you in search by it."
           }
         }
       }
@@ -2229,6 +2259,16 @@
         }
       }
     },
+    "Например: София" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: Sofia"
+          }
+        }
+      }
+    },
     "Например: спешен ангажимент, ще ти предложа нов час" : {
       "localizations" : {
         "en" : {
@@ -2715,6 +2755,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Optional. Helps the coach decide whether to accept."
+          }
+        }
+      }
+    },
+    "По него ти показваме треньори наблизо." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We use it to show you coaches nearby."
           }
         }
       }
